@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("type/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #fafbf7;
+  --surface: #fff;
+  --band: #edf1e9;
+  --ink: #152e28;
+  --muted: #4f625a;
+  --line: #c9d4c9;
+  --primary: #174c40;
+  --contrast: #f1f6e9;
+  --accent: #d8eabd;
+  --signal: #f6cf76;
+  --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {box-sizing: border-box}
+body, figure, h1, h2, h3, blockquote {margin: 0}
+body {line-height: 1.55; -webkit-font-smoothing: antialiased}
+img {max-width: 100%; display: block}
+a {color: inherit; text-underline-offset: .19em}
+button, select {font: inherit}
+a, button, select, summary {touch-action: manipulation}
+:focus-visible {outline: 3px solid #267564; outline-offset: 3px}
+[hidden] {display: none !important}
+.skip {position: absolute; top: -80px; left: 10px; z-index: 5; padding: 9px; background: var(--surface)}
+.skip:focus {top: 5px}
+.shell {width: min(1180px, 90vw); margin-inline: auto}
+.mast, nav, .brand, .papers, .button, .record-head, .recording figcaption, .case-bar, footer {display: flex; align-items: center}
+.mast {justify-content: space-between; min-height: 72px; border-bottom: 1px solid var(--line)}
+.brand {gap: 10px; font: 600 24px var(--display); letter-spacing: -.035em; text-decoration: none}
+nav {gap: clamp(14px, 2.3vw, 35px); font-size: .87rem; font-weight: 550}
+nav a {text-decoration: none} nav a:hover {text-decoration: underline}
+.hero {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .91fr); grid-template-rows: auto auto; align-content: center; column-gap: clamp(30px, 7vw, 100px); padding: 48px 0 56px}
+.intro {grid-area: 1/1; align-self: end}
+h1, h2, h3 {font-family: var(--display); font-weight: 600; line-height: 1.04}
+h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.055em}
+.subtitle {font: 600 clamp(26px, 2.65vw, 41px)/1.09 var(--display); margin: 16px 0 8px; max-width: 18em; letter-spacing: -.018em}
+.byline {font-size: .87rem; color: var(--muted); margin: 14px 0}
+.lead {font-size: clamp(16px, 1.3vw, 19px); max-width: 42ch; margin: 22px 0; color: var(--muted); line-height: 1.52}
+.papers {flex-wrap: wrap; gap: 10px}
+.button {gap: 17px; padding: 9px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 600}
+.button.primary {background: var(--primary); color: var(--contrast); border-color: var(--primary)}
+.button:hover, .episode:hover {box-shadow: inset 0 0 0 1px currentColor}
+.mission {grid-area: 2/1; align-self: start; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line)}
+.mission h2 {font: 600 15px/1.4 var(--display); letter-spacing: .025em}
+.goals {display: grid; grid-template-columns: repeat(4,1fr); list-style: none; padding: 0; margin: 12px 0 0}
+.goals li {position: relative}
+.goals li:not(:last-child)::after {content: ""; position: absolute; top: 11px; left: 25px; width: calc(100% - 28px); height: 1px; background: var(--line)}
+.goals span {display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: var(--band); border: 1px solid var(--line); color: var(--primary); font-size: .72rem; font-weight: 650}
+.goals strong, .goals small {display: block}
+.goals strong {font-size: .87rem; margin-top: 5px}
+.goals small {font-size: .73rem; color: var(--muted)}
+.goals .active span {background: var(--signal); border-color: var(--ink)}
+.recording {grid-area: 1/2/3/3; align-self: center; width: min(100%,506px); justify-self: end; background: var(--ink); color: var(--contrast); padding: 0 8px; border-radius: 12px}
+.record-head, .recording figcaption {justify-content: space-between; gap: 10px; padding: 12px 8px; font-size: .77rem; line-height: 1.3}
+.camera {display: inline-flex; align-items: center; gap: 8px; font-weight: 650}
+.camera::before {content:""; width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%}
+.screen {position: relative; background: var(--ink); border-radius: 5px; overflow: hidden}
+.screen video {display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain}
+.big-play {position: absolute; bottom: 14px; left: 14px; display: flex; align-items:center; gap: 10px; border: 0; padding: 8px 16px 8px 9px; border-radius: 32px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; box-shadow: 0 2px 16px #0003}
+.big-play span {border-radius: 50%; background: var(--primary); color: var(--contrast); display: grid; place-items: center; width: 29px; height: 29px; font-size: 12px}
+.recording figcaption a {color: var(--accent); font-weight: 600}
+.band {background: var(--band)}
+.section {padding-block: clamp(46px, 6vw, 84px)}
+.section-head {display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: end; gap: 8%; margin-bottom: 30px}
+.kicker {font: 600 16px var(--display); color: var(--primary); margin: 0 0 8px}
+.section h2 {font-size: clamp(37px, 4.4vw, 62px); letter-spacing: -.035em}
+.section-head > p, .method-notes p {color: var(--muted); max-width: 60ch; margin: 0}
+.case-bar {flex-wrap: wrap; gap: 12px; padding: 14px 0; font-size: .9rem}
+.case-bar label {font-weight: 600} select {color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 8px; max-width: 100%}
+.case-figure, .paper-figure {background: var(--surface); padding: clamp(12px,2.2vw,30px); border: 1px solid var(--line); border-radius: 8px}
+blockquote {font-size: clamp(16px, 1.5vw, 21px); max-width: 78ch; margin: 0 0 20px}
+.enlarge {display:block; cursor: zoom-in}
+.enlarge img {width: 100%; height: auto}
+figure:not(.recording) figcaption {font-size: .85rem; margin-top: 12px; color: var(--muted)}
+.method-notes {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; margin-top: 24px}
+h3 {font-size: 27px; margin-bottom: 8px}
+.finding {display: flex; align-items: center; gap: 26px; padding: 8px 0 24px}
+.finding strong {font: 600 clamp(55px,7vw,96px)/1 var(--display); letter-spacing: -.06em; color: var(--primary)}
+.finding p {max-width: 46ch; margin: 0}
+.metric-key {font-size: .83rem; color: var(--muted)}
+.result {border-top: 1px solid var(--line)}
+.result:last-child {border-bottom: 1px solid var(--line)}
+.result summary {padding: 14px 4px; cursor: pointer; font-weight: 600}
+.result[open] summary {color: var(--primary)}
+.result > div {padding: 0 4px 22px}
+.result p {max-width: 75ch; margin: 2px 0 14px}
+table {border-collapse: collapse; background: var(--surface); width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem}
+caption {text-align: left; font-size: .85rem; color: var(--muted); padding: 4px 0}
+td, th {padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right}
+tr > :first-child, .group th {text-align: left}
+tbody th {font-weight: 500}
+thead, .ours {background: var(--accent)}
+.ours td, .ours th {font-weight: 650}
+.group th {color: var(--muted); background: var(--band); font-size: .83em}
+.library {display: grid; grid-template-columns: minmax(0, .86fr) minmax(0,1fr); align-items: start; gap: clamp(20px,5vw,75px); margin-bottom: 26px}
+.library video {display:block; background: var(--ink); width: 100%; height: clamp(330px,35vw,480px); border-radius: 6px; object-fit: contain}
+.episodes {display: grid; border-top: 1px solid var(--line)}
+.episode {display: flex; align-items: center; gap: 15px; padding: 10px 12px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .93rem}
+.episode span {color: var(--muted); font-family: var(--display); min-width: 2.2em}
+.episode[aria-current] {background: var(--accent); color: var(--ink); font-weight: 600}
+footer {justify-content: space-between; border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: .85rem}
+@media (max-width: 760px) {
+  .shell {width: min(92%, 620px)}
+  .mast {flex-wrap: wrap; gap: 9px 17px; padding-block: 11px}
+  nav {gap: 13px; font-size: .78rem}
+  .hero {grid-template-columns: 1fr; gap: 0; padding-block: 29px 34px}
+  .intro,.mission,.recording {grid-area: auto}
+  h1 {font-size: clamp(62px,13vw,86px)}
+  .subtitle {font-size: clamp(24px,5.5vw,33px); margin-top: 9px}
+  .byline {margin: 8px 0}
+  .lead {margin: 12px 0 16px}
+  .recording {margin: 22px auto 0; justify-self: center; max-width: 475px}
+  .mission {margin-top: 17px}
+  .section-head,.method-notes {grid-template-columns: 1fr; gap: 14px}
+  .section-head {margin-bottom: 20px}
+  .library {grid-template-columns: 1fr}
+  .library video {height: 370px}
+  td,th {padding: 7px 5px}
+  table {font-size: clamp(.72rem, 2.65vw, .88rem)}
+  .result > div {padding-inline: 0}
+  .finding {gap: 15px}
+}
+@media (max-width: 410px) {
+  .brand {font-size: 19px; gap: 5px}
+  .brand img {width: 24px; height: 24px}
+  nav {font-size: .72rem; gap: 9px}
+  .lead {font-size: .94rem}
+  .button {font-size: .84rem; padding: 7px 12px; min-height: 36px}
+  td,th {padding: 6px 3px}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {scroll-behavior: auto !important; transition: none !important}
+}
+.examples {margin-top: 25px}
+.views {display: flex; gap: 10px; margin-block: 16px}
+.views figure {flex: 1; min-width: 0}
+.views img {width: 100%; height: auto}
+.examples td, .exclusions td:last-child {text-align: left}
+.examples a {display: inline-block; margin-top: 10px}
