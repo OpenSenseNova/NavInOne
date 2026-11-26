@@ -1,0 +1,42 @@
+name: Deploy private homepage
+
+on:
+  push:
+    branches: [page]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: navinone-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare static site
+        run: |
+          test -s index.html
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -r --exclude='.*' ./ "$RUNNER_TEMP/site/"
+          if [ ! -f "$RUNNER_TEMP/site/_headers" ]; then
+            printf '/*\n  Cache-Control: private, no-store\n' > "$RUNNER_TEMP/site/_headers"
+          fi
+
+      - name: Deploy to the existing NavInOne Worker
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: f2f2a581373a13c190e02bea16f0617e
+          CLOUDFLARE_API_TOKEN: ${{ secrets.NAVINONE_DEPLOY_TOKEN }}
+        run: >-
+          npx --yes wrangler@4.168.0 deploy
+          --name navinone
+          --compatibility-date 2026-11-26
+          --assets ./site
+          --message "Deploy page at $GITHUB_SHA"
