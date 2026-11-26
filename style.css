@@ -6,16 +6,17 @@
 }
 :root {
   color-scheme: light;
-  --paper: #fafbf7;
+  --paper: #fbfaff;
   --surface: #fff;
-  --band: #edf1e9;
-  --ink: #152e28;
-  --muted: #4f625a;
-  --line: #c9d4c9;
-  --primary: #174c40;
-  --contrast: #f1f6e9;
-  --accent: #d8eabd;
-  --signal: #f6cf76;
+  --band: #f0edf7;
+  --ink: #262336;
+  --heading: #2f2190;
+  --muted: #5c566e;
+  --line: #c8bfd8;
+  --primary: #5a47f0;
+  --contrast: #fff;
+  --accent: #d9d1eb;
+  accent-color: var(--primary);
   --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   font-family: "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -28,19 +29,19 @@ img {max-width: 100%; display: block}
 a {color: inherit; text-underline-offset: .19em}
 button, select {font: inherit}
 a, button, select, summary {touch-action: manipulation}
-:focus-visible {outline: 3px solid #267564; outline-offset: 3px}
+:focus-visible {outline: 3px solid var(--primary); outline-offset: 3px}
 [hidden] {display: none !important}
 .skip {position: absolute; top: -80px; left: 10px; z-index: 5; padding: 9px; background: var(--surface)}
 .skip:focus {top: 5px}
 .shell {width: min(1180px, 90vw); margin-inline: auto}
 .mast, nav, .brand, .papers, .button, .record-head, .recording figcaption, .case-bar, footer {display: flex; align-items: center}
 .mast {justify-content: space-between; min-height: 72px; border-bottom: 1px solid var(--line)}
-.brand {gap: 10px; font: 600 24px var(--display); letter-spacing: -.035em; text-decoration: none}
+.brand {color: var(--heading); gap: 10px; font: 600 24px var(--display); letter-spacing: -.035em; text-decoration: none}
 nav {gap: clamp(14px, 2.3vw, 35px); font-size: .87rem; font-weight: 550}
 nav a {text-decoration: none} nav a:hover {text-decoration: underline}
 .hero {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .91fr); grid-template-rows: auto auto; align-content: center; column-gap: clamp(30px, 7vw, 100px); padding: 48px 0 56px}
 .intro {grid-area: 1/1; align-self: end}
-h1, h2, h3 {font-family: var(--display); font-weight: 600; line-height: 1.04}
+h1, h2, h3 {color: var(--heading); font-family: var(--display); font-weight: 600; line-height: 1.04}
 h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.055em}
 .subtitle {font: 600 clamp(26px, 2.65vw, 41px)/1.09 var(--display); margin: 16px 0 8px; max-width: 18em; letter-spacing: -.018em}
 .byline {font-size: .87rem; color: var(--muted); margin: 14px 0}
@@ -58,8 +59,8 @@ h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.05
 .goals strong, .goals small {display: block}
 .goals strong {font-size: .87rem; margin-top: 5px}
 .goals small {font-size: .73rem; color: var(--muted)}
-.goals .active span {background: var(--signal); border-color: var(--ink)}
-.recording {grid-area: 1/2/3/3; align-self: center; width: min(100%,506px); justify-self: end; background: var(--ink); color: var(--contrast); padding: 0 8px; border-radius: 12px}
+.goals .active span {background: var(--primary); color: var(--contrast); border-color: var(--primary)}
+.recording {grid-area: 1/2/3/3; align-self: center; width: min(100%,506px); justify-self: end; background: var(--heading); color: var(--contrast); padding: 0 8px; border-radius: 12px}
 .record-head, .recording figcaption {justify-content: space-between; gap: 10px; padding: 12px 8px; font-size: .77rem; line-height: 1.3}
 .camera {display: inline-flex; align-items: center; gap: 8px; font-weight: 650}
 .camera::before {content:""; width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%}
@@ -67,7 +68,8 @@ h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.05
 .screen video {display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain}
 .big-play {position: absolute; bottom: 14px; left: 14px; display: flex; align-items:center; gap: 10px; border: 0; padding: 8px 16px 8px 9px; border-radius: 32px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; box-shadow: 0 2px 16px #0003}
 .big-play span {border-radius: 50%; background: var(--primary); color: var(--contrast); display: grid; place-items: center; width: 29px; height: 29px; font-size: 12px}
-.recording figcaption a {color: var(--accent); font-weight: 600}
+.recording :focus-visible {outline-color: var(--contrast)}
+.recording figcaption a {color: var(--band); font-weight: 600}
 .band {background: var(--band)}
 .section {padding-block: clamp(46px, 6vw, 84px)}
 .section-head {display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: end; gap: 8%; margin-bottom: 30px}
@@ -98,7 +100,8 @@ caption {text-align: left; font-size: .85rem; color: var(--muted); padding: 4px 
 td, th {padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right}
 tr > :first-child, .group th {text-align: left}
 tbody th {font-weight: 500}
-thead, .ours {background: var(--accent)}
+thead {background: var(--accent)}
+.ours {background: var(--band); color: var(--heading)}
 .ours td, .ours th {font-weight: 650}
 .group th {color: var(--muted); background: var(--band); font-size: .83em}
 .library {display: grid; grid-template-columns: minmax(0, .86fr) minmax(0,1fr); align-items: start; gap: clamp(20px,5vw,75px); margin-bottom: 26px}
