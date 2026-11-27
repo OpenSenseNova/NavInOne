@@ -48,8 +48,8 @@ h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.05
 .lead {font-size: clamp(16px, 1.3vw, 19px); max-width: 42ch; margin: 22px 0; color: var(--muted); line-height: 1.52}
 .papers {flex-wrap: wrap; gap: 10px}
 .button {gap: 17px; padding: 9px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 600}
-.button.primary {background: var(--primary); color: var(--contrast); border-color: var(--primary)}
-.button:hover, .episode:hover {box-shadow: inset 0 0 0 1px currentColor}
+.button[aria-disabled="true"] {color: var(--muted); cursor: default}
+.episode:hover {box-shadow: inset 0 0 0 1px currentColor}
 .mission {grid-area: 2/1; align-self: start; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line)}
 .mission h2 {font: 600 15px/1.4 var(--display); letter-spacing: .025em}
 .goals {display: grid; grid-template-columns: repeat(4,1fr); list-style: none; padding: 0; margin: 12px 0 0}
