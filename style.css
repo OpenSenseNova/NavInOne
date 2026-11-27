@@ -44,7 +44,12 @@ nav a {text-decoration: none} nav a:hover {text-decoration: underline}
 h1, h2, h3 {color: var(--heading); font-family: var(--display); font-weight: 600; line-height: 1.04}
 h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.055em}
 .subtitle {font: 600 clamp(26px, 2.65vw, 41px)/1.09 var(--display); margin: 16px 0 8px; max-width: 18em; letter-spacing: -.018em}
-.byline {font-size: .87rem; color: var(--muted); margin: 14px 0}
+.byline {font-size: 1rem; line-height: 1.65; margin: 16px 0 8px}
+.byline span {white-space: nowrap}
+#authors sup {font-size: .72em; line-height: 0}
+.affiliations, .author-notes {font-size: .84rem; color: var(--muted)}
+.affiliations {list-style: none; padding: 0; margin: 0}
+.author-notes {display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 8px 0 0}
 .lead {font-size: clamp(16px, 1.3vw, 19px); max-width: 42ch; margin: 22px 0; color: var(--muted); line-height: 1.52}
 .papers {flex-wrap: wrap; gap: 10px}
 .button {gap: 17px; padding: 9px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 600}
