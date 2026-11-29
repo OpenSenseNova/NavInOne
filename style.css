@@ -52,7 +52,8 @@ h1 {font-size: clamp(74px, 8.1vw, 124px); line-height: .95; letter-spacing: -.05
 .author-notes {display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 8px 0 0}
 .lead {font-size: clamp(16px, 1.3vw, 19px); max-width: 42ch; margin: 22px 0; color: var(--muted); line-height: 1.52}
 .papers {flex-wrap: wrap; gap: 10px}
-.button {gap: 17px; padding: 9px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 600}
+.button {gap: 8px; padding: 9px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 600}
+.papers svg {width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round}
 .button[aria-disabled="true"] {color: var(--muted); cursor: default}
 .episode:hover {box-shadow: inset 0 0 0 1px currentColor}
 .mission {grid-area: 2/1; align-self: start; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line)}
