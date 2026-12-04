@@ -30,13 +30,13 @@
 
   <main id="main" tabindex="-1">
     <section id="home" class="shell hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span class="project-name">NavInOne:</span>
-        <span class="project-title">Joint Capability Learning for Sequential Multi-Object Navigation</span></h1>
+      <h1 id="hero-title" class="project-title">NavInOne: Joint Capability Learning for<br>
+        Sequential Multi-Object Navigation</h1>
       <div id="authors">
         <p class="byline">
           <span>Jing Zuo<sup>1,2,*</sup></span>,
           <span>Hongcan Xiao<sup>1,2,*</sup></span>,
-          <span>Wanqi Yin<sup>2</sup></span>,
+          <span>Wanqi Yin<sup>2,‡</sup></span>,
           <span>Beichen Wen<sup>3</sup></span>,
           <span>Oscar Qian<sup>4,2</sup></span>,
           <span>Liang Pan<sup>3</sup></span>,
@@ -50,7 +50,7 @@
           <li><sup>3</sup> ACE Robotics</li>
           <li><sup>4</sup> Nanyang Technological University</li>
         </ul>
-        <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span></p>
+        <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span><span>‡ Project Leader</span></p>
       </div>
       <div class="papers">
         <!-- Add each resource URL as href and remove role and aria-disabled once it is available. -->
@@ -74,14 +74,17 @@
           Models
         </a>
       </div>
+      <p id="project-intro" class="author-copy">
+        NavInOne is an all-in-one agentic navigation framework built around joint supervision of action selection, spatial understanding, goal organization, and completion assessment.
+        These capabilities share a single multimodal model, whose predictions guide subsequent searches through persistent spatial memory and a visual check before each proposed stop is accepted.
+        A runtime harness maintains this memory and task state and executes the model's decisions.
+      </p>
       <figure class="paper-figure teaser">
         <a class="enlarge" href="media/teaser.webp" aria-label="Open the full-size teaser figure">
-          <img src="media/teaser.webp" width="2400" height="1032" fetchpriority="high"
+          <img src="media/teaser.webp" width="2422" height="1053" fetchpriority="high"
                alt="NavInOne combines planning, spatial memory, exploration, and stop verification in one model. The figure compares unified and modular navigation and summarizes the scaling results.">
         </a>
       </figure>
-      <!-- Add the English project introduction to the paragraph below. -->
-      <p id="project-intro" class="author-copy"></p>
     </section>
 
     <section id="results" class="band" aria-labelledby="results-title">

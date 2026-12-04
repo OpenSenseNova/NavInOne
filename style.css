@@ -18,8 +18,11 @@
   --accent: #d9d1eb;
   --scrim: rgb(38 35 54 / .72);
   --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --text-small: clamp(.9375rem, .875rem + .24vw, 1.0625rem);
+  --text-body: clamp(1.0625rem, .985rem + .43vw, 1.25rem);
   --gutter: clamp(12px, 3.5vw, 48px);
   --section-space: clamp(38px, 5.6vw, 76px);
+  --figure-padding: clamp(4px, 1.3vw, 18px);
   accent-color: var(--primary);
   font-family: "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -28,7 +31,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; line-height: 1.55; }
+body { margin: 0; font-size: var(--text-body); line-height: 1.55; }
 figure, h1, h2, h3, h4 { margin: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .18em; }
@@ -71,7 +74,7 @@ button, select { font: inherit; }
   align-items: center;
   gap: 8px;
   color: var(--heading);
-  font: 600 1.5rem/1 var(--display);
+  font: 600 clamp(1.625rem, 2vw, 1.8125rem)/1 var(--display);
   text-decoration: none;
 }
 
@@ -80,7 +83,7 @@ nav {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px clamp(12px, 2.5vw, 34px);
-  font-size: .875rem;
+  font-size: var(--text-small);
   font-weight: 600;
 }
 
@@ -99,23 +102,13 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
-.project-name {
-  display: block;
-  font-size: clamp(3.5rem, 8.2vw, 7.25rem);
-  letter-spacing: -.048em;
-}
-
 .project-title {
-  display: block;
-  max-width: 37ch;
-  margin: 6px auto 0;
-  font-size: clamp(1.55rem, 3.15vw, 2.7rem);
+  font-size: clamp(1rem, 5.1vw, 4.4rem);
   letter-spacing: -.017em;
-  text-wrap: balance;
 }
 
 .byline {
-  max-width: 66rem;
+  max-width: 74rem;
   margin: 21px auto 10px;
   line-height: 1.7;
 }
@@ -131,7 +124,7 @@ h1, h2, h3, h4 {
 
 .affiliations, .author-notes {
   color: var(--muted);
-  font-size: .875rem;
+  font-size: var(--text-small);
 }
 
 .affiliations {
@@ -159,7 +152,7 @@ h1, h2, h3, h4 {
   border-radius: 6px;
   background: var(--surface);
   color: var(--heading);
-  font-size: .875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -183,7 +176,7 @@ h1, h2, h3, h4 {
 .paper-figure {
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: clamp(4px, 1.3vw, 18px);
+  padding: var(--figure-padding);
   background: var(--surface);
 }
 
@@ -191,18 +184,22 @@ h1, h2, h3, h4 {
 .enlarge img { width: 100%; height: auto; }
 .author-copy { max-width: 70ch; margin: 21px auto 0; text-align: left; }
 .author-copy:empty { display: none; }
+#project-intro {
+  max-width: none;
+  margin: 0 calc(var(--figure-padding) + 1px) clamp(18px, 2.5vw, 32px);
+}
 
 .band { border-block: 1px solid var(--line); background: var(--band); }
 .section { padding-block: var(--section-space); }
 
 .section h2 {
   margin-bottom: clamp(18px, 2.7vw, 30px);
-  font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+  font-size: clamp(2.65rem, 4.75vw, 4.25rem);
   letter-spacing: -.025em;
 }
 
 .section h3, .table-title {
-  font: 600 clamp(1.4rem, 2.15vw, 1.95rem)/1.12 var(--display);
+  font: 600 clamp(1.625rem, 2.55vw, 2.25rem)/1.12 var(--display);
   color: var(--heading);
 }
 
@@ -223,7 +220,7 @@ table {
   border: 1px solid var(--line);
   border-collapse: collapse;
   background: var(--surface);
-  font-size: .875rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
 }
@@ -231,8 +228,8 @@ table {
 caption { text-align: left; padding-bottom: 10px; }
 .table-title, .table-summary { display: block; }
 .table-summary, .table-note { color: var(--muted); }
-.table-summary { margin-top: 5px; font-size: .875rem; line-height: 1.45; }
-.table-note { margin: 7px 0 0; font-size: .8rem; }
+.table-summary { margin-top: 5px; font-size: var(--text-small); line-height: 1.45; }
+.table-note { margin: 7px 0 0; font-size: var(--text-small); }
 
 td, th {
   padding: 6px clamp(4px, .8vw, 11px);
@@ -308,13 +305,13 @@ thead { background: var(--accent); }
   align-items: baseline;
   gap: 6px;
   padding: 7px 8px;
-  font-size: clamp(.76rem, 1.02vw, .875rem);
+  font-size: var(--text-small);
   line-height: 1.35;
 }
 
 .episode-label strong {
   color: var(--heading);
-  font: 600 1rem/1 var(--display);
+  font: 600 1.125rem/1 var(--display);
 }
 
 .pipeline {
@@ -332,7 +329,7 @@ thead { background: var(--accent); }
   margin-bottom: 12px;
 }
 
-.qa-picker label { font-size: .875rem; font-weight: 600; }
+.qa-picker label { font-size: var(--text-small); font-weight: 600; }
 
 select, .dialog-head button {
   min-width: 0;
@@ -350,10 +347,9 @@ select, .dialog-head button {
   border-radius: 6px;
   padding: clamp(10px, 2vw, 22px);
   background: var(--surface);
-  font-size: .9375rem;
 }
 
-.qa-example h4 { font-size: 1.3rem; }
+.qa-example h4 { font-size: 1.5rem; }
 .qa-example p { margin: 9px 0; }
 .qa-example p strong { margin-inline-end: 3px; }
 .qa-views, .qa-panorama { display: grid; gap: 5px; }
@@ -365,7 +361,7 @@ select, .dialog-head button {
 .qa-example figcaption {
   margin-top: 3px;
   color: var(--muted);
-  font-size: .75rem;
+  font-size: var(--text-small);
   text-align: center;
 }
 
@@ -382,7 +378,7 @@ select, .dialog-head button {
 
 .footer {
   min-height: 65px;
-  font-size: .875rem;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -398,9 +394,9 @@ select, .dialog-head button {
 
 .video-dialog::backdrop { background: var(--scrim); }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.dialog-head h2 { font-size: clamp(1.35rem, 3.8vw, 2rem); }
+.dialog-head h2 { font-size: clamp(1.55rem, 4.2vw, 2.25rem); }
 .dialog-head button { cursor: pointer; }
-.video-dialog p { margin: 9px 0 12px; font-size: .9rem; }
+.video-dialog p { margin: 9px 0 12px; font-size: var(--text-small); }
 
 .video-dialog video {
   display: block;
@@ -424,13 +420,16 @@ select, .dialog-head button {
 
 @media (max-width: 599px) {
   .mast { justify-content: center; gap: 4px 24px; }
-  .byline { font-size: .925rem; }
   .affiliations { flex-direction: column; }
-  table { font-size: .75rem; }
-  thead { font: 600 .82rem/1.35 var(--display); }
+  table { font-size: .875rem; }
+  thead { font: 600 .9375rem/1.35 var(--display); }
+  tbody th[scope="row"] { font-family: var(--display); font-size: 1.08em; }
   td, th { padding-inline: 3px; }
 }
 
 @media (max-width: 359px) {
+  table { font-size: .8125rem; }
+  thead { font-size: .875rem; }
+  td, th { padding-inline: 2px; }
   .qa-picker { align-items: stretch; flex-direction: column; gap: 4px; }
 }
