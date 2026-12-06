@@ -12,20 +12,21 @@
   <meta property="og:title" content="NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation">
   <meta property="og:description" content="NavInOne project page with navigation benchmarks, Galbot G1 demonstrations, the method framework, and NavInOne-Spatial dataset examples.">
   <meta property="og:image" content="https://navinone.pages.dev/media/teaser.webp">
-  <link rel="icon" href="media/mark.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="shell mast">
-    <a class="brand" href="#home"><img src="media/mark.png" alt="" width="32" height="32">NavInOne</a>
-    <nav aria-label="Page sections">
-      <a href="#home">Home</a>
-      <a href="#results">Experiments</a>
-      <a href="#method">Method</a>
-      <a href="#data">Data</a>
-    </nav>
+  <header class="site-header">
+    <div class="shell mast">
+      <a class="brand" href="#home">NavInOne</a>
+      <nav aria-label="Page sections">
+        <a href="#home">Home</a>
+        <a href="#results">Experiments</a>
+        <a href="#method">Method</a>
+        <a href="#data">Data</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
@@ -52,32 +53,48 @@
         </ul>
         <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span><span>‡ Project Leader</span></p>
       </div>
-      <div class="papers">
-        <!-- Add each resource URL as href and remove role and aria-disabled once it is available. -->
-        <a id="resource-paper" class="button" role="link" aria-disabled="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+      <div class="resources" role="group" aria-label="Project resources">
+        <!-- When a resource is released, set its href and remove role and aria-disabled. -->
+        <a id="resource-arxiv" class="resource-button resource-primary" role="link" aria-disabled="true">
+          <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10ZM13 3v7h7M8 14h8m-8 3h8"/>
           </svg>
-          Paper
+          <span>arXiv</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
-        <a id="resource-data" class="button" role="link" aria-disabled="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <ellipse cx="12" cy="5" rx="8" ry="3"/>
-            <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
-          </svg>
-          Data
+        <a id="resource-code" class="resource-button" role="link" aria-disabled="true">
+          <img class="resource-icon" src="media/icons/github.svg" alt="" width="22" height="22">
+          <span>Code</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
-        <a id="resource-models" class="button" role="link" aria-disabled="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m12 3 9 5v8l-9 5-9-5V8Zm0 10 9-5M12 13 3 8m9 5v8"/>
-          </svg>
-          Models
+        <a id="resource-hugging-face-model" class="resource-button" role="link" aria-disabled="true"
+           aria-label="Model on Hugging Face" title="Model on Hugging Face">
+          <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
+          <span>Model</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a id="resource-modelscope-model" class="resource-button" role="link" aria-disabled="true"
+           aria-label="Model on ModelScope" title="Model on ModelScope">
+          <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
+          <span>Model</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a id="resource-hugging-face-data" class="resource-button" role="link" aria-disabled="true"
+           aria-label="Data on Hugging Face" title="Data on Hugging Face">
+          <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
+          <span>Data</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a id="resource-modelscope-data" class="resource-button" role="link" aria-disabled="true"
+           aria-label="Data on ModelScope" title="Data on ModelScope">
+          <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
+          <span>Data</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
       <p id="project-intro" class="author-copy">
-        NavInOne is an all-in-one agentic navigation framework built around joint supervision of action selection, spatial understanding, goal organization, and completion assessment.
-        These capabilities share a single multimodal model, whose predictions guide subsequent searches through persistent spatial memory and a visual check before each proposed stop is accepted.
-        A runtime harness maintains this memory and task state and executes the model's decisions.
+        We introduce <i>NavInOne</i>, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals.
+        During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
       </p>
       <figure class="paper-figure teaser">
         <a class="enlarge" href="media/teaser.webp" aria-label="Open the full-size teaser figure">
@@ -93,7 +110,10 @@
         <div class="experiment-grid">
           <div class="benchmark-results">
             <table data-tex-label="tab:lhpr-main">
-              <caption><span class="table-title">LHPR-VLN-114</span><span class="table-summary">NavInOne completes 11.40% of full goal sequences. Claude Opus 5, the strongest evaluated baseline, completes 5.26%.</span></caption>
+              <caption><span class="table-title">LHPR-VLN-114</span><span class="table-summary">
+                The agentic baselines achieve higher SR, reaching 2.63% for GPT-5.6 Sol and 5.26% for Claude Opus 5.
+                <i>NavInOne</i> raises SR to 11.40%, a gain of 6.14 percentage points over the strongest baseline Claude Opus 5.
+              </span></caption>
               <thead>
                 <tr>
                   <th scope="col">Method</th>
@@ -128,7 +148,10 @@
             </table>
 
             <table data-tex-label="tab:multion-main">
-              <caption><span class="table-title">MultiON 2.0 Validation</span><span class="table-summary">Success is 7.81–12.57 percentage points higher than MOPA across the four settings. On 5-Object NAT, Progress falls from 53.24% to 42.76%.</span></caption>
+              <caption><span class="table-title">MultiON 2.0 Validation</span><span class="table-summary">
+                As shown in Table 2, <i>NavInOne</i> improves Success over MOPA by 7.81–12.57 percentage points across all four settings.
+                On 5ON-NAT, Success increases from 14.95% to 22.76%, while Progress decreases from 53.24% to 42.76%.
+              </span></caption>
               <thead>
                 <tr>
                   <th scope="col">Method</th>
@@ -159,6 +182,7 @@
 
           <section id="robot" aria-labelledby="robot-title">
             <h3 id="robot-title">Real-world navigation</h3>
+            <p>We directly deploy the model from our main experiments on a Galbot G1 robot for tasks modeled on LHPR-VLN.</p>
             <ol class="robot-grid" role="list">
               <li>
                 <a class="episode" href="media/e1.mp4" data-instruction="go to the kitchen to find the refrigerator, then go to the kitchen to find the microwave"
@@ -258,28 +282,35 @@
 
     <section id="method" class="shell section" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2>
-      <figure class="paper-figure">
-        <a class="enlarge" href="media/framework.webp" aria-label="Open the full-size NavInOne framework figure">
-          <img src="media/framework.webp" width="2200" height="955" loading="lazy"
-               alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
-        </a>
-      </figure>
-      <!-- Add the English method introduction to the paragraph below. -->
-      <p id="method-intro" class="author-copy"></p>
+      <div class="method-grid">
+        <figure class="paper-figure">
+          <a class="enlarge" href="media/framework.webp" aria-label="Open the full-size NavInOne framework figure">
+            <img src="media/framework.webp" width="2200" height="955" loading="lazy"
+                 alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
+          </a>
+        </figure>
+        <p id="method-intro" class="author-copy">
+          As shown in Fig. 2, <i>NavInOne</i> jointly trains a single multimodal model <i>π</i><sub>θ</sub> to decompose instructions into ordered subgoals, identify and associate regions, predict actions, and verify proposed stops from visual observations.
+          A runtime harness uses the spatial judgments to update persistent memory <i>M</i><sub>t</sub>, tracks the ordered subgoal sequence <i>S</i> = [<i>s</i><sub>1</sub>, …, <i>s</i><sub>K</sub>] and active subgoal <i>s</i><sub>k</sub>, and executes the model's decisions.
+        </p>
+      </div>
     </section>
 
     <section id="data" class="band" aria-labelledby="data-title">
       <div class="shell section">
         <h2 id="data-title">Data</h2>
-        <section class="pipeline" aria-labelledby="pipeline-title">
-          <h3 id="pipeline-title">Spatial Topology Annotation Pipeline</h3>
-          <figure class="paper-figure">
-            <a class="enlarge" href="media/data/topology-pipeline.webp" aria-label="Open the full-size spatial topology annotation pipeline">
-              <img src="media/data/topology-pipeline.webp" width="2200" height="513" loading="lazy"
-                   alt="Four stages in order: floor segmentation, top-down map rendering, spatial topology annotation, and programmatic verification.">
-            </a>
-          </figure>
-        </section>
+        <div class="data-overview">
+          <p>We construct <i>NavInOne-Spatial</i>, combining exploration demonstrations, spatial instance annotations, and five complementary QA tasks to supervise how an agent acquires evidence, retains spatial experience, and assesses task progression.</p>
+          <section class="pipeline" aria-labelledby="pipeline-title">
+            <h3 id="pipeline-title">Spatial Topology Annotation Pipeline</h3>
+            <figure class="paper-figure">
+              <a class="enlarge" href="media/data/topology-pipeline.webp" aria-label="Open the full-size spatial topology annotation pipeline">
+                <img src="media/data/topology-pipeline.webp" width="2200" height="513" loading="lazy"
+                     alt="Four stages in order: floor segmentation, top-down map rendering, spatial topology annotation, and programmatic verification.">
+              </a>
+            </figure>
+          </section>
+        </div>
 
         <div class="data-grid">
           <section aria-labelledby="topology-title">
@@ -301,16 +332,18 @@
           </section>
 
           <section aria-labelledby="qa-title">
-            <h3 id="qa-title">QA Examples</h3>
-            <div class="qa-picker" hidden>
-              <label for="qa-select">Capability</label>
-              <select id="qa-select">
-                <option value="qa-action">Action prediction</option>
-                <option value="qa-subgoal">Subgoal decomposition</option>
-                <option value="qa-region">Semantic region identification</option>
-                <option value="qa-same-region">Same-region judgment</option>
-                <option value="qa-visibility">Target visibility judgment</option>
-              </select>
+            <div class="qa-heading">
+              <h3 id="qa-title">QA Examples</h3>
+              <div class="qa-picker" hidden>
+                <label for="qa-select">Capability</label>
+                <select id="qa-select">
+                  <option value="qa-action">Action prediction</option>
+                  <option value="qa-subgoal">Subgoal decomposition</option>
+                  <option value="qa-region">Semantic region identification</option>
+                  <option value="qa-same-region">Same-region judgment</option>
+                  <option value="qa-visibility">Target visibility judgment</option>
+                </select>
+              </div>
             </div>
             <div class="qa-examples" aria-live="polite">
               <article class="qa-example" id="qa-action" aria-labelledby="qa-action-title">
