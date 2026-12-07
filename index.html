@@ -22,6 +22,7 @@
       <a class="brand" href="#home">NavInOne</a>
       <nav aria-label="Page sections">
         <a href="#home">Home</a>
+        <a href="#insights">Insights</a>
         <a href="#results">Experiments</a>
         <a href="#method">Method</a>
         <a href="#data">Data</a>
@@ -100,6 +101,75 @@
         <img src="media/teaser.webp" width="2422" height="1053" fetchpriority="high"
              alt="NavInOne combines planning, spatial memory, exploration, and stop verification in one model. The figure compares unified and modular navigation and summarizes the scaling results.">
       </figure>
+    </section>
+
+    <section id="insights" class="shell section" aria-labelledby="insights-title">
+      <h2 id="insights-title">Insights</h2>
+      <div class="insights-grid">
+        <article class="insight">
+          <h3>Capability ablations</h3>
+          <p>The model completed fewer goal sequences when we removed supervision and disabled inference functions for any one of subgoal decomposition, spatial understanding, or visual stop verification. Every variant retained action prediction.</p>
+          <figure class="paper-figure insight-figure">
+            <picture>
+              <source media="(max-width: 599px)" srcset="media/insights/capability-ablation-mobile.webp" width="688" height="432">
+              <img src="media/insights/capability-ablation.webp" width="1503" height="458" loading="lazy"
+                   alt="Full-sequence success was 11.40% with all capabilities, 0.00% without subgoal decomposition, 4.39% without spatial understanding, and 7.89% without visual stop verification.">
+            </picture>
+          </figure>
+        </article>
+        <article class="insight">
+          <h3>Joint training improves coordination at inference</h3>
+          <p>One model trained on all four capabilities completed more goal sequences than a system of four independently trained models. Both used the same initialization, training data, training budget, and execution harness.</p>
+          <figure class="paper-figure insight-figure">
+            <picture>
+              <source media="(max-width: 599px)" srcset="media/insights/coordination-mobile.webp" width="688" height="340">
+              <img src="media/insights/coordination.webp" width="1503" height="360" loading="lazy"
+                   alt="The shared model reached 11.40% full-sequence success and 31.63% independent subgoal success. The system of four independent models reached 4.39% and 28.91%, respectively.">
+            </picture>
+          </figure>
+        </article>
+        <article class="insight insight-accuracy">
+          <h3>Higher accuracy with joint training</h3>
+          <p>Training the three tasks together improved accuracy on spatial understanding and visual stop verification. Subgoal decomposition was already at the ceiling with separate training.</p>
+          <table data-tex-label="tab:joint-training">
+            <caption><span class="table-title">Capability accuracy (%)</span></caption>
+            <thead>
+              <tr>
+                <th scope="col">Training</th>
+                <th scope="col">Subgoal decomposition</th>
+                <th scope="col">Spatial understanding</th>
+                <th scope="col">Visual stop verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Separate training</th><td>100.00</td><td>78.28</td><td>87.77</td></tr>
+              <tr class="ours"><th scope="row"><strong>Joint training</strong></th><td>100.00</td><td><strong>79.39</strong></td><td><strong>89.24</strong></td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="insight">
+          <h3>Depth-first search provides stronger supervision</h3>
+          <p>Both runs used the same training episodes and settings. The model trained on depth-first search trajectories had higher full-sequence and independent subgoal success than the model trained on shortest paths.</p>
+          <figure class="paper-figure insight-figure">
+            <picture>
+              <source media="(max-width: 599px)" srcset="media/insights/trajectory-supervision-mobile.webp" width="688" height="340">
+              <img src="media/insights/trajectory-supervision.webp" width="1503" height="360" loading="lazy"
+                   alt="Switching from shortest-path to depth-first search trajectories raised full-sequence success from 1.75% to 3.51% and independent subgoal success from 6.12% to 10.20%.">
+            </picture>
+          </figure>
+        </article>
+        <article class="insight">
+          <h3>Joint training mitigates exposure bias</h3>
+          <p>Full-sequence success fell when we replaced the model's predicted subgoals, spatial memory, or both with ground truth at inference. Training had used ground truth for both inputs.</p>
+          <figure class="paper-figure insight-figure">
+            <picture>
+              <source media="(max-width: 599px)" srcset="media/insights/ground-truth-mobile.webp" width="688" height="432">
+              <img src="media/insights/ground-truth.webp" width="1503" height="458" loading="lazy"
+                   alt="Full-sequence success was 11.40% with model predictions, 9.65% with ground-truth subgoals, 4.39% with ground-truth spatial memory, and 5.26% with ground truth for both.">
+            </picture>
+          </figure>
+        </article>
+      </div>
     </section>
 
     <section id="results" class="band" aria-labelledby="results-title">
