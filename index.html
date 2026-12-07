@@ -97,10 +97,8 @@
         During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
       </p>
       <figure class="paper-figure teaser">
-        <a class="enlarge" href="media/teaser.webp" aria-label="Open the full-size teaser figure">
-          <img src="media/teaser.webp" width="2422" height="1053" fetchpriority="high"
-               alt="NavInOne combines planning, spatial memory, exploration, and stop verification in one model. The figure compares unified and modular navigation and summarizes the scaling results.">
-        </a>
+        <img src="media/teaser.webp" width="2422" height="1053" fetchpriority="high"
+             alt="NavInOne combines planning, spatial memory, exploration, and stop verification in one model. The figure compares unified and modular navigation and summarizes the scaling results.">
       </figure>
     </section>
 
@@ -149,7 +147,7 @@
 
             <table data-tex-label="tab:multion-main">
               <caption><span class="table-title">MultiON 2.0 Validation</span><span class="table-summary">
-                As shown in Table 2, <i>NavInOne</i> improves Success over MOPA by 7.81–12.57 percentage points across all four settings.
+                <i>NavInOne</i> improves Success over MOPA by 7.81–12.57 percentage points across all four settings.
                 On 5ON-NAT, Success increases from 14.95% to 22.76%, while Progress decreases from 53.24% to 42.76%.
               </span></caption>
               <thead>
@@ -284,13 +282,11 @@
       <h2 id="method-title">Method</h2>
       <div class="method-grid">
         <figure class="paper-figure">
-          <a class="enlarge" href="media/framework.webp" aria-label="Open the full-size NavInOne framework figure">
-            <img src="media/framework.webp" width="2200" height="955" loading="lazy"
-                 alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
-          </a>
+          <img src="media/framework.webp" width="2200" height="955" loading="lazy"
+               alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
         </figure>
         <p id="method-intro" class="author-copy">
-          As shown in Fig. 2, <i>NavInOne</i> jointly trains a single multimodal model <i>π</i><sub>θ</sub> to decompose instructions into ordered subgoals, identify and associate regions, predict actions, and verify proposed stops from visual observations.
+          <i>NavInOne</i> jointly trains a single multimodal model <i>π</i><sub>θ</sub> to decompose instructions into ordered subgoals, identify and associate regions, predict actions, and verify proposed stops from visual observations.
           A runtime harness uses the spatial judgments to update persistent memory <i>M</i><sub>t</sub>, tracks the ordered subgoal sequence <i>S</i> = [<i>s</i><sub>1</sub>, …, <i>s</i><sub>K</sub>] and active subgoal <i>s</i><sub>k</sub>, and executes the model's decisions.
         </p>
       </div>
@@ -304,10 +300,8 @@
           <section class="pipeline" aria-labelledby="pipeline-title">
             <h3 id="pipeline-title">Spatial Topology Annotation Pipeline</h3>
             <figure class="paper-figure">
-              <a class="enlarge" href="media/data/topology-pipeline.webp" aria-label="Open the full-size spatial topology annotation pipeline">
-                <img src="media/data/topology-pipeline.webp" width="2200" height="513" loading="lazy"
-                     alt="Four stages in order: floor segmentation, top-down map rendering, spatial topology annotation, and programmatic verification.">
-              </a>
+              <img src="media/data/topology-pipeline.webp" width="2200" height="513" loading="lazy"
+                   alt="Four stages in order: floor segmentation, top-down map rendering, spatial topology annotation, and programmatic verification.">
             </figure>
           </section>
         </div>
@@ -317,16 +311,12 @@
             <h3 id="topology-title">Scene Topology Examples</h3>
             <div class="topology-examples">
               <figure class="paper-figure topology">
-                <a class="enlarge" href="media/data/topology-hm3d-a.webp" aria-label="Open the full-size HM3D topology example">
-                  <img src="media/data/topology-hm3d-a.webp" width="2075" height="836" loading="lazy"
-                       alt="HM3D example (a). Human-labeled room polygons on a floor plan are paired with a traversable graph connecting seven regions.">
-                </a>
+                <img src="media/data/topology-hm3d-a.webp" width="2075" height="836" loading="lazy"
+                     alt="HM3D example (a). Human-labeled room polygons on a floor plan are paired with a traversable graph connecting seven regions.">
               </figure>
               <figure class="paper-figure topology">
-                <a class="enlarge" href="media/data/topology-mp3d-d.webp" aria-label="Open the full-size MP3D topology example">
-                  <img src="media/data/topology-mp3d-d.webp" width="2075" height="836" loading="lazy"
-                       alt="MP3D example (d). A circular floor plan with labeled rooms is paired with a graph of their traversable connections.">
-                </a>
+                <img src="media/data/topology-mp3d-d.webp" width="2075" height="836" loading="lazy"
+                     alt="MP3D example (d). A circular floor plan with labeled rooms is paired with a graph of their traversable connections.">
               </figure>
             </div>
           </section>

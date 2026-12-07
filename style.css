@@ -216,8 +216,7 @@ h1, h2, h3, h4 {
 }
 
 .teaser, .pipeline .paper-figure { box-shadow: var(--panel-shadow); }
-.enlarge { display: block; cursor: zoom-in; }
-.enlarge img { width: 100%; height: auto; }
+.paper-figure img { width: 100%; height: auto; }
 .author-copy { max-width: 70ch; margin: 24px auto 0; text-align: left; line-height: 1.65; }
 .author-copy:empty { display: none; }
 #project-intro {
