@@ -12,36 +12,69 @@ function location(step) {
   return new T.Vector3(x, height + .21, z);
 }
 
-function createAgent() {
+// The quadruped is a visual avatar. Its origin and heading always come from
+// the recorded base pose, including while turning in place and on stairs.
+function createAgent(model, steps) {
   const agent = new T.Group();
-  const shape = new T.Shape();
-  shape.moveTo(0, .42);
-  shape.lineTo(-.26, -.26);
-  shape.lineTo(0, -.15);
-  shape.lineTo(.26, -.26);
-  shape.closePath();
-  const geo = new T.ExtrudeGeometry(shape, { depth: .14, bevelThickness: .025, bevelSize: .025, bevelSegments: 2 });
-  geo.rotateX(-Math.PI / 2);
-  const arrow = new T.Mesh(geo, new T.MeshStandardMaterial({color: 0x372479}));
-  const rim = new T.Mesh(geo, new T.MeshBasicMaterial({color: 0xffffff}));
-  rim.scale.set(1.24, .74, 1.24);
-  agent.add(rim, arrow);
-  const sector = new T.CircleGeometry(1.06, 40, Math.PI/4, Math.PI/2);
+  const body = model.getObjectByName('Body');
+  const legs = ['FrontLeft','FrontRight','RearLeft','RearRight'].map(name => ({
+    hip: model.getObjectByName(name), knee: model.getObjectByName(name+'Knee')
+  }));
+  const sector = new T.CircleGeometry(1.32, 40, Math.PI/4, Math.PI/2);
   sector.rotateX(-Math.PI / 2);
-  agent.add(new T.Mesh(sector, new T.MeshBasicMaterial({
-    color: 0x6741f0, opacity: .31, transparent: true, depthWrite: false, side: T.DoubleSide
-  })));
-  // The cutaway walls can be in front of the agent from some camera angles.
-  for (const [i, mesh] of agent.children.entries()) {
-    mesh.renderOrder = i + 1;
-    mesh.material.depthTest = false;
-    mesh.material.depthWrite = false;
+  const view = new T.Mesh(sector, new T.MeshBasicMaterial({
+    color: 0x6741f0, opacity: .25, transparent: true, depthWrite: false, side: T.DoubleSide
+  }));
+  const shade = new T.Mesh(new T.CircleGeometry(1,32), new T.MeshBasicMaterial({
+    color: 0x281942, opacity: .21, transparent: true, depthWrite: false, side: T.DoubleSide
+  }));
+  shade.rotation.x = -Math.PI/2;
+  shade.scale.set(.35,.51,1);
+  // The route is slightly above the floor. Place the feet back on the surface.
+  model.position.y = shade.position.y = view.position.y = -.16;
+  agent.add(model, shade, view);
+
+  // A diagonal pair swings once per moving action. Solve the two equal leg
+  // links from the desired foot position so scrubbing never restarts the gait.
+  const stride = steps.map(({action}, i) => {
+    if (action === 'move_forward') {
+      const [x,,z] = steps[i-1].position;
+      return Math.hypot(steps[i].position[0]-x, steps[i].position[2]-z);
+    }
+    return action === 'turn_right' ? .11 : action === 'turn_left' ? -.11 : 0;
+  });
+  function reach(i, side, scale) {
+    if (!stride[i]) return 0;
+    return steps[i].action === 'move_forward' ? stride[i] / scale : -side * stride[i];
   }
-  return agent;
+  function pose(step, part, scale) {
+    const swing = stride[step+1] ? Math.sin(part * Math.PI) : 0;
+    const support = step % 2 ? 1 : -1;
+    agent.scale.setScalar(scale);
+    body.position.y = .444 + .013 * swing;
+    for (const {hip, knee} of legs) {
+      const side = Math.sign(hip.position.x);
+      const end = Math.sign(hip.position.z);
+      const stance = side * end === support;
+      const motion = reach(step+1,side,scale);
+      const from = motion && stride[step] ? -(reach(step,side,scale)+motion)/4 : 0;
+      const to = motion && stride[step+2] ? (motion+reach(step+2,side,scale))/4 : 0;
+      const offset = T.MathUtils.lerp(from,to,stance ? part : T.MathUtils.smoothstep(part,0,1));
+      const z = end * .038 + (stance ? offset : -offset);
+      const drop = body.position.y - .045 - (stance ? 0 : .092 * swing);
+      const bend = end * Math.acos(Math.min(1, Math.hypot(z,drop) / .49));
+      hip.rotation.x = bend - Math.atan2(z,drop);
+      knee.rotation.x = -2 * bend;
+    }
+  }
+  return {agent, pose};
 }
 
 export async function createScene(stage, data, jump, lost) {
-  const {scene: building} = await new T.GLTFLoader().loadAsync('media/demo/scene.glb');
+  const loader = new T.GLTFLoader();
+  const [{scene: building}, {scene: model}] = await Promise.all([
+    loader.loadAsync('media/demo/scene.glb'), loader.loadAsync('media/demo/quadruped.glb')
+  ]);
   const lower = building.getObjectByName('Level1');
   const upper = building.getObjectByName('Level2');
   const stairs = building.getObjectByName('Stairs');
@@ -55,7 +88,7 @@ export async function createScene(stage, data, jump, lost) {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const canvas = renderer.domElement;
-  canvas.setAttribute('aria-label', 'Two-floor navigation scene. Drag to rotate and scroll to zoom.');
+  canvas.setAttribute('aria-label', 'Two-floor navigation scene with a robot dog representing the agent. Drag to rotate and scroll to zoom.');
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, .1, 120);
   const sun = new T.DirectionalLight(0xfff3df, 2.22);
@@ -66,8 +99,15 @@ export async function createScene(stage, data, jump, lost) {
   sun.shadow.mapSize.set(1536,1536);
   sun.shadow.normalBias = .02;
   sun.shadow.bias = -.0002;
-  const agent = createAgent();
-  scene.add(building, agent, sun, sun.target, new T.HemisphereLight(0xfffcff,0xf4e3de,2.04));
+  const sky = new T.HemisphereLight(0xfffcff,0xf4e3de,2.04);
+  scene.add(building, sun, sun.target, sky);
+  // Render separately so cutaway walls cannot hide the robot, but its own
+  // parts occlude one another normally, even from behind.
+  const {agent, pose} = createAgent(model, data.steps);
+  const foreground = new T.Scene();
+  const key = new T.DirectionalLight(0xffffff, 2.3);
+  key.position.set(-4, 8, 5);
+  foreground.add(agent, key, sky.clone());
   const controls = new T.OrbitControls(camera, canvas);
   controls.enablePan = false;
   controls.minZoom = .83;
@@ -86,6 +126,19 @@ export async function createScene(stage, data, jump, lost) {
   const svg = document.createElementNS(ns,'svg');
   svg.classList.add('route-lines');
   svg.setAttribute('aria-hidden','true');
+  // Mask in viewport coordinates, independent of the changing path bounds.
+  const mask = document.createElementNS(ns,'mask');
+  mask.id = 'agent-clearance';
+  mask.setAttribute('maskUnits','userSpaceOnUse');
+  const background = document.createElementNS(ns,'rect');
+  background.setAttribute('fill','white');
+  background.setAttribute('width','100%');
+  background.setAttribute('height','100%');
+  const cutout = document.createElementNS(ns,'circle');
+  mask.append(background,cutout);
+  const trails = document.createElementNS(ns,'g');
+  trails.setAttribute('mask','url(#agent-clearance)');
+  svg.append(mask,trails);
   const stops = data.goals.map(g => g.step);
   const routes = stops.map((end,i) => {
     const goal = stage.closest('.replay').querySelectorAll('.replay-goals button')[i];
@@ -96,7 +149,7 @@ export async function createScene(stage, data, jump, lost) {
       path.setAttribute('stroke',c);
       path.setAttribute('stroke-linecap','round');
       path.setAttribute('stroke-linejoin','round');
-      svg.append(path);
+      trails.append(path);
       return path;
     });
     return {paths, start: stops[i-1] || 0, end};
@@ -117,6 +170,9 @@ export async function createScene(stage, data, jump, lost) {
   leader.setAttribute('stroke','#302b41');
   leader.setAttribute('stroke-width','1.5');
   svg.append(leader);
+  const stopLeader = leader.cloneNode();
+  stopLeader.setAttribute('stroke','#237f5c');
+  svg.append(stopLeader);
   const labels = ['First floor','Second floor'].map(name => {
     const label = document.createElement('span');
     label.className = 'level-label';
@@ -140,8 +196,23 @@ export async function createScene(stage, data, jump, lost) {
     const next = Math.min(index+1,points.length-1);
     agent.position.lerpVectors(points[index],points[next],part);
     agent.quaternion.slerpQuaternions(rotations[index],rotations[next],part);
-    agent.visible = visible(agent.position) && !stops.includes(index);
+    agent.visible = visible(agent.position);
+    const pxPerMeter = height * camera.zoom / (camera.top-camera.bottom);
+    const minSize = width < 460 ? 30 : 42;
+    const scale = T.MathUtils.clamp(minSize / pxPerMeter, .88, 1.65);
+    const size = scale * pxPerMeter;
+    pose(index, part, scale);
     renderer.render(scene,camera);
+    const [ax,ay] = screen(agent.position);
+    if (agent.visible) {
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      renderer.render(foreground,camera);
+      renderer.autoClear = true;
+      cutout.setAttribute('cx',ax);
+      cutout.setAttribute('cy',ay - .24*size);
+    }
+    cutout.setAttribute('r',agent.visible ? size*.54 : 0);
     for (const route of routes) {
       let d = '', penDown = false;
       const end = Math.min(index,route.end);
@@ -156,13 +227,20 @@ export async function createScene(stage, data, jump, lost) {
       for (const path of route.paths) path.setAttribute('d',d);
     }
     leader.removeAttribute('d');
+    stopLeader.removeAttribute('d');
     pins.forEach((pin,i) => {
       const step = stops[i-1] || 0;
       const pos = points[step];
-      const nearAgent = agent.visible && pos.distanceTo(agent.position) < .48;
-      pin.hidden = index < step || !visible(pos) || nearAgent;
-      if (pin.hidden) return;
       let [x,y] = screen(pos);
+      const nearAgent = agent.visible && Math.hypot(ax-x,ay-y) < .76*size;
+      pin.hidden = index < step || !visible(pos) || (!i && nearAgent);
+      if (pin.hidden) return;
+      if (nearAgent) {
+        // Keep the verified stop clickable above the robot while it waits.
+        const top = y - size * .94;
+        stopLeader.setAttribute('d','M'+x+','+(top+9)+'V'+(top-11));
+        y = top - 11;
+      }
       // The starting position is only 59 cm from the second stop.
       if (!i && index >= stops[1] && visible(points[stops[1]])) {
         const [sx,sy] = screen(points[stops[1]]);
@@ -179,8 +257,34 @@ export async function createScene(stage, data, jump, lost) {
     });
     labels.forEach((label,i) => {
       label.hidden = !!floor;
-      if (!floor) place(label, width < 460 ? 46 : 68, height*(i ? .12 : .59));
+      if (floor) return;
+      if (width < 600) place(label, width - (width < 460 ? 48 : 64), i ? 20 : height*.625);
+      else place(label, 68, height*(i ? .1 : .566));
     });
+  }
+  // Fit the actual floor outlines when rotating, without changing user zoom.
+  // Run only on camera changes, never on each step of the replay.
+  building.updateMatrixWorld();
+  const viewMatrix = new T.Matrix4();
+  function frameBuilding() {
+    if (!width || !height) return;
+    camera.updateMatrixWorld();
+    let x = 0, y = 0;
+    for (const level of [lower,upper]) {
+      if (!level.visible) continue;
+      const vertices = level.geometry.attributes.position;
+      viewMatrix.multiplyMatrices(camera.matrixWorldInverse,level.matrixWorld);
+      for (let i=0; i<vertices.count; i++) {
+        projected.fromBufferAttribute(vertices,i).applyMatrix4(viewMatrix);
+        x = Math.max(x,Math.abs(projected.x));
+        y = Math.max(y,Math.abs(projected.y));
+      }
+    }
+    const size = Math.max((floor ? 8.6 : 12.4)/height, 2.08*x/width, 2.08*y/height);
+    camera.left = -size*width/2; camera.right = -camera.left;
+    camera.top = size*height/2; camera.bottom = -camera.top;
+    camera.updateProjectionMatrix();
+    draw();
   }
   function resize() {
     width = stage.clientWidth;
@@ -188,12 +292,8 @@ export async function createScene(stage, data, jump, lost) {
     if (!width || !height) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
     renderer.setSize(width,height,false);
-    const size = Math.max((floor ? 9.5 : 13.1)/height,14.75/width);
-    camera.left = -size*width/2; camera.right = -camera.left;
-    camera.top = size*height/2; camera.bottom = -camera.top;
-    camera.updateProjectionMatrix();
     routes.forEach(({paths}) => paths.forEach((p,i) => p.setAttribute('stroke-width', Math.min(i ? 4 : 7, width/(i ? 152 : 85)))));
-    draw();
+    frameBuilding();
   }
   function setFloor(value) {
     floor = value;
@@ -203,8 +303,9 @@ export async function createScene(stage, data, jump, lost) {
     controls.minPolarAngle = value ? .28 : 1.04;
     renderer.shadowMap.needsUpdate = true;
     controls.target.copy(center);
-    controls.target.y = (value ? (value-1)*gap : gap/2) + .38;
-    camera.position.copy(controls.target).add(new T.Vector3(8,value ? 18 : 11.8,20));
+    controls.target.y = (value ? (value-1)*gap : gap/2) + .57;
+    if (value === 1) controls.target.x -= .84;
+    camera.position.copy(controls.target).add(new T.Vector3(6.75,value ? 18 : 11.8,20));
     camera.zoom = 1;
     controls.update();
     resize();
@@ -212,7 +313,7 @@ export async function createScene(stage, data, jump, lost) {
   const observer = new ResizeObserver(resize);
   stage.append(canvas,svg,...pins,...labels);
   observer.observe(stage);
-  controls.addEventListener('change',draw);
+  controls.addEventListener('change',frameBuilding);
   canvas.addEventListener('webglcontextlost', lost);
   setFloor(0);
   return {
@@ -227,7 +328,7 @@ export async function createScene(stage, data, jump, lost) {
       observer.disconnect();
       controls.dispose();
       canvas.removeEventListener('webglcontextlost',lost);
-      scene.traverse(obj => {
+      for (const layer of [scene,foreground]) layer.traverse(obj => {
         obj.geometry?.dispose();
         obj.material?.dispose();
       });

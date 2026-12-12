@@ -21,7 +21,7 @@
 .demo-credit a:hover { color: var(--primary); }
 
 .replay {
-  --panel-height: clamp(520px, 45vw, 600px);
+  --panel-height: clamp(564px, 50vw, 654px);
   --space: clamp(14px, 1.55vw, 22px);
   --rule: 1px solid var(--line);
   display: grid;
@@ -135,7 +135,7 @@
 body:has(.replay.expanded) { overflow: hidden; }
 @media (max-width: 899px) {
   .replay { grid-template-areas: "head" "map" "bar" "info" "message"; grid-template-columns: 100%; }
-  .replay-map { height: clamp(340px, 88vw, 550px); }
+  .replay-map { height: clamp(340px, 100vw, 602px); }
   .replay-info {
     height: auto; flex-direction: row; align-items: center; border-left: 0; border-top: var(--rule);
     gap: clamp(10px, 3vw, 28px); padding-block: 16px;
