@@ -18,18 +18,31 @@ function createAgent(model, steps) {
   const agent = new T.Group();
   const body = model.getObjectByName('Body');
   const legs = ['FrontLeft','FrontRight','RearLeft','RearRight'].map(name => ({
-    hip: model.getObjectByName(name), knee: model.getObjectByName(name+'Knee')
+    hip: model.getObjectByName(name),
+    knee: model.getObjectByName(name+'Knee'),
+    foot: model.getObjectByName(name+'Foot')
   }));
+  const reachLimit = -legs[0].knee.position.y - legs[0].foot.position.y;
+  const padHeight = .029;
   const sector = new T.CircleGeometry(1.32, 40, Math.PI/4, Math.PI/2);
   sector.rotateX(-Math.PI / 2);
   const view = new T.Mesh(sector, new T.MeshBasicMaterial({
     color: 0x6741f0, opacity: .25, transparent: true, depthWrite: false, side: T.DoubleSide
   }));
-  const shade = new T.Mesh(new T.CircleGeometry(1,32), new T.MeshBasicMaterial({
-    color: 0x281942, opacity: .21, transparent: true, depthWrite: false, side: T.DoubleSide
+  const contact = new T.RingGeometry(0,1,32,6);
+  const opacity = [];
+  const vertices = contact.attributes.position;
+  for (let i=0; i<vertices.count; i++) {
+    const radius = Math.hypot(vertices.getX(i),vertices.getY(i));
+    opacity.push(1,1,1,1 - T.MathUtils.smoothstep(radius,.28,1));
+  }
+  contact.setAttribute('color',new T.Float32BufferAttribute(opacity,4));
+  const shade = new T.Mesh(contact, new T.MeshBasicMaterial({
+    color: 0x281942, vertexColors: true, opacity: .29, transparent: true, depthWrite: false, side: T.DoubleSide
   }));
   shade.rotation.x = -Math.PI/2;
-  shade.scale.set(.35,.51,1);
+  shade.scale.set(.39,.62,1);
+  shade.position.z = -.055;
   // The route is slightly above the floor. Place the feet back on the surface.
   model.position.y = shade.position.y = view.position.y = -.16;
   agent.add(model, shade, view);
@@ -51,8 +64,9 @@ function createAgent(model, steps) {
     const swing = stride[step+1] ? Math.sin(part * Math.PI) : 0;
     const support = step % 2 ? 1 : -1;
     agent.scale.setScalar(scale);
-    body.position.y = .444 + .013 * swing;
-    for (const {hip, knee} of legs) {
+    body.position.y = .5 + .009 * swing;
+    for (const leg of legs) {
+      const {hip} = leg;
       const side = Math.sign(hip.position.x);
       const end = Math.sign(hip.position.z);
       const stance = side * end === support;
@@ -60,14 +74,75 @@ function createAgent(model, steps) {
       const from = motion && stride[step] ? -(reach(step,side,scale)+motion)/4 : 0;
       const to = motion && stride[step+2] ? (motion+reach(step+2,side,scale))/4 : 0;
       const offset = T.MathUtils.lerp(from,to,stance ? part : T.MathUtils.smoothstep(part,0,1));
-      const z = end * .038 + (stance ? offset : -offset);
-      const drop = body.position.y - .045 - (stance ? 0 : .092 * swing);
-      const bend = end * Math.acos(Math.min(1, Math.hypot(z,drop) / .49));
+      // Both knees fold toward the rear. Keep the feet flat at full stride
+      // by lowering the shoulder line just enough to stay within reach.
+      leg.z = (end < 0 ? -.096 : -.018) + (stance ? offset : -offset);
+      leg.lift = stance ? 0 : .09 * swing;
+      const maxDrop = Math.sqrt((reachLimit - .006) ** 2 - leg.z ** 2);
+      body.position.y = Math.min(body.position.y, maxDrop + leg.lift + padHeight);
+    }
+    for (const {hip, knee, foot, z, lift} of legs) {
+      const drop = body.position.y - padHeight - lift;
+      const bend = -Math.acos(Math.hypot(z,drop) / reachLimit);
       hip.rotation.x = bend - Math.atan2(z,drop);
       knee.rotation.x = -2 * bend;
+      foot.rotation.x = -hip.rotation.x - knee.rotation.x;
     }
   }
   return {agent, pose};
+}
+
+// A soft trail of visited positions on each floor, independent of the camera.
+// This is an exploration cue, not a simulated visibility mask.
+function exploration(building, points) {
+  const sheet = document.createElement('canvas');
+  sheet.width=384;
+  sheet.height=768;
+  const ctx=sheet.getContext('2d');
+  const mask=new T.CanvasTexture(sheet);
+  mask.flipY=false;
+  mask.generateMipmaps=false;
+  mask.minFilter=mask.magFilter;
+  const materials=new Set();
+  building.traverse(obj=>{ if(obj.isMesh) materials.add(obj.material); });
+  for(const mat of materials) {
+    mat.onBeforeCompile = shader=>{
+      shader.uniforms.visits={value:mask};
+      shader.vertexShader='varying vec3 surveyPoint;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n surveyPoint=(modelMatrix*vec4(position,1.)).xyz;');
+      shader.fragmentShader='uniform sampler2D visits; varying vec3 surveyPoint;\n'+shader.fragmentShader.replace(
+        '#include <colorspace_fragment>',
+        `#include <colorspace_fragment>
+         vec2 uvFloor=(surveyPoint.xz-vec2(-4.34,-2.95))/16.0+0.5;
+         uvFloor.y=(uvFloor.y+step(3.125,surveyPoint.y))*.5;
+         float visited=texture2D(visits,uvFloor).r;
+         float shade=dot(gl_FragColor.rgb,vec3(.3,.6,.1));
+         vec3 pale=mix(vec3(.89,.89,.94),vec3(shade),.49);
+         gl_FragColor.rgb=mix(pale,gl_FragColor.rgb,visited);`);
+    };
+  }
+  let previous=-1;
+  return {mask, update(index) {
+    if(index===previous) return;
+    if(index<previous) { ctx.clearRect(0,0,384,768); previous=-1; }
+    for(let i=previous+1;i<=index;i++) {
+      const p=points[i];
+      if(i && p.distanceTo(points[i-1])<.03) continue;
+      const x=192+(p.x-center.x)*24, y=192+(p.z-center.z)*24+(p.y>gap/2?384:0);
+      const glow=ctx.createRadialGradient(x,y,32,x,y,62);
+      glow.addColorStop(0,'white');
+      glow.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=glow;
+      ctx.fillRect(x-62,y-62,124,124);
+    }
+    if(index===points.length-1) {
+      ctx.fillStyle='white';
+      ctx.fillRect(0,0,384,768);
+    }
+    mask.needsUpdate=true;
+    previous=index;
+  }};
 }
 
 export async function createScene(stage, data, jump, lost) {
@@ -107,7 +182,9 @@ export async function createScene(stage, data, jump, lost) {
   const foreground = new T.Scene();
   const key = new T.DirectionalLight(0xffffff, 2.3);
   key.position.set(-4, 8, 5);
-  foreground.add(agent, key, sky.clone());
+  const rim = new T.DirectionalLight(0xeceaff, 1.1);
+  rim.position.set(5,3,-6);
+  foreground.add(agent, key, rim, sky.clone());
   const controls = new T.OrbitControls(camera, canvas);
   controls.enablePan = false;
   controls.minZoom = .83;
@@ -135,7 +212,10 @@ export async function createScene(stage, data, jump, lost) {
   background.setAttribute('width','100%');
   background.setAttribute('height','100%');
   const cutout = document.createElementNS(ns,'circle');
-  mask.append(background,cutout);
+  const headCutout = cutout.cloneNode();
+  // The raised sensor head can cross earlier trails when the dog turns.
+  const sensor = new T.Vector3();
+  mask.append(background,cutout,headCutout);
   const trails = document.createElementNS(ns,'g');
   trails.setAttribute('mask','url(#agent-clearance)');
   svg.append(mask,trails);
@@ -180,6 +260,10 @@ export async function createScene(stage, data, jump, lost) {
     return label;
   });
   const points = data.steps.map(location);
+  const visits=exploration(building,points);
+  const bubble=stage.querySelector('.stop-check');
+  const marker=stage.querySelector('.region-pin');
+  let located, markerTimer;
   const rotations = data.steps.map(step => new T.Quaternion().fromArray(step.rotation));
   const projected = new T.Vector3();
   let width, height, floor = 0, index = 0, part = 0;
@@ -198,21 +282,40 @@ export async function createScene(stage, data, jump, lost) {
     agent.quaternion.slerpQuaternions(rotations[index],rotations[next],part);
     agent.visible = visible(agent.position);
     const pxPerMeter = height * camera.zoom / (camera.top-camera.bottom);
-    const minSize = width < 460 ? 30 : 42;
+    const minSize = width < 460 ? 34 : 48;
     const scale = T.MathUtils.clamp(minSize / pxPerMeter, .88, 1.65);
     const size = scale * pxPerMeter;
     pose(index, part, scale);
+    visits.update(index);
     renderer.render(scene,camera);
     const [ax,ay] = screen(agent.position);
+    const clamp=T.MathUtils.clamp;
+    const margin=Math.min(width*.42,143);
+    const bx=clamp(ax,margin,width-margin);
+    bubble.style.left=(agent.visible?bx:width/2)+'px';
+    // Upper-floor stops on small screens leave no room above the robot.
+    const below=ay-size*.95<132 && ay<height*.6;
+    bubble.classList.toggle('below',below);
+    bubble.style.top=(below ? clamp(ay+size*.35,8,height-126) : clamp(ay-size*.95,126,height-8))+'px';
+    bubble.style.setProperty('--tip',clamp(ax-bx,18-margin,margin-18)+'px');
+    if(located) {
+      const [mx,my]=screen(located);
+      marker.hidden=!visible(located);
+      place(marker,clamp(mx,44,width-44),clamp(my,38,height-20));
+    }
     if (agent.visible) {
       renderer.autoClear = false;
       renderer.clearDepth();
       renderer.render(foreground,camera);
       renderer.autoClear = true;
       cutout.setAttribute('cx',ax);
-      cutout.setAttribute('cy',ay - .24*size);
+      cutout.setAttribute('cy',ay - .28*size);
+      const [hx,hy] = screen(sensor.set(0,.63,-.44).applyMatrix4(agent.matrixWorld));
+      headCutout.setAttribute('cx',hx);
+      headCutout.setAttribute('cy',hy);
     }
     cutout.setAttribute('r',agent.visible ? size*.54 : 0);
+    headCutout.setAttribute('r',agent.visible ? size*.22 : 0);
     for (const route of routes) {
       let d = '', penDown = false;
       const end = Math.min(index,route.end);
@@ -318,6 +421,14 @@ export async function createScene(stage, data, jump, lost) {
   setFloor(0);
   return {
     setFloor,
+    locate(step,title) {
+      located=points[step];
+      if(camera.zoom>1) {camera.zoom=1;camera.updateProjectionMatrix();}
+      marker.textContent=title;
+      clearTimeout(markerTimer);
+      draw();
+      markerTimer=setTimeout(()=>{located=null;marker.hidden=true;},1850);
+    },
     containsStep: step => visible(points[step]),
     update(step, fraction) {
       index = step;
@@ -325,6 +436,9 @@ export async function createScene(stage, data, jump, lost) {
       draw();
     },
     dispose() {
+      clearTimeout(markerTimer);
+      marker.hidden=true;
+      visits.mask.dispose();
       observer.disconnect();
       controls.dispose();
       canvas.removeEventListener('webglcontextlost',lost);

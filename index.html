@@ -24,8 +24,8 @@
       <a class="brand" href="#home">NavInOne</a>
       <nav aria-label="Page sections">
         <a href="#home">Home</a>
+        <a href="#challenges">Challenges<span> &amp; Solutions</span></a>
         <a href="#insights">Insights</a>
-        <a href="#demo">Demo</a>
         <a href="#results">Experiments</a>
         <a href="#method">Method</a>
         <a href="#data">Data</a>
@@ -106,6 +106,160 @@
       </figure>
     </section>
 
+    <section id="challenges" class="shell section" aria-labelledby="challenges-title">
+      <h2 id="challenges-title">Challenges &amp; Solutions</h2>
+      <svg width="0" height="0" aria-hidden="true" class="replay-symbols">
+        <path id="ni-goals" d="M5 4v14a2 2 0 0 0 2 2h10M5 12h12M5 4h12M14 1l3 3-3 3M14 9l3 3-3 3m0 2 3 3-3 3"/>
+        <path id="ni-search" d="M10 3a9 9 0 1 0 11 11M12 12l9-9m-6 0h6v6M10 8a4 4 0 1 0 6 6"/>
+        <path id="ni-graph" d="M4 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M13 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M19 16a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M9 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M6 9l5-3m3 1 4 4m-1 4-6 3m-3-1-3-4"/>
+        <path id="ni-eye" d="M1 12Q12 -4 23 12Q12 28 1 12ZM8 12l3 3 5-6"/>
+        <path id="ni-book" d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+        <path id="ni-table" d="M2 11l3-5h14l3 5H2v2h20v-2M4 13v7m16-7v7M7 13v3m10-3v3"/>
+        <path id="ni-cup" d="M3 5h14v6a7 7 0 0 1-14 0zM17 7h2a3 3 0 0 1 0 6h-2M3 21h15"/>
+        <path id="ni-couch" d="M5 10V7q0-3 3-3h8q3 0 3 3v3M6 14h12v-2a2 2 0 0 1 4 0v6H2v-6a2 2 0 0 1 4 0zM5 18v2m14-2v2"/>
+        <path id="ni-door" d="M3 21h18M6 21V3h12v18M14 12h1"/>
+        <path id="ni-hall" d="M2 3l6 5h8l6-5M2 21l6-5h8l6 5M8 8v8m8-8v8M2 3v18M22 3v18"/>
+        <path id="ni-stairs" d="M2 20h5v-5h5v-5h5V5h5"/>
+        <path id="ni-dress" d="M4 21V3h16v18zM12 3v18M9 11v2m6-2v2"/>
+        <path id="ni-bed" d="M2 20V6m20 14v-7H2m0 4h20M5 13V9h5v4m2-4h7q3 0 3 4"/>
+        <path id="ni-bath" d="M2 12h20M4 12q0 7 5 7h6q5 0 5-7M5 12V6a3 3 0 1 1 6 0M7 19v2m10-2v2"/>
+        <path id="ni-game" d="M6 7h12c4 0 6 14 1 12l-4-4H9l-4 4C0 21 2 7 6 7zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/>
+        <path id="ni-kitchen" d="M3 9h18v3a8 7 0 0 1-8 7h-2a8 7 0 0 1-8-7M2 9h20M10 5h4m-2 0v4M5 21h14"/>
+        <path id="ni-move_forward" d="M12 21V3m-7 7 7-7 7 7"/>
+        <path id="ni-turn_left" d="M19 20v-6a6 6 0 0 0-6-6H4m5-5L4 8l5 5"/>
+        <path id="ni-turn_right" d="M5 20v-6a6 6 0 0 1 6-6h9m-5-5 5 5-5 5"/>
+        <path id="ni-stop" d="M5 5h14v14H5z"/>
+        <path id="ni-check" d="M4 12l5 5L20 6"/>
+        <path id="ni-cross" d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+      <div class="challenge-grid">
+        <div class="challenge" data-challenge="1">
+          <button type="button" data-preview="1" aria-controls="demo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-goals"/></svg>
+            <span>Cross-goal interference</span>
+            <strong>Subgoal decomposition</strong>
+          </button>
+        </div>
+        <div class="challenge" data-challenge="2">
+          <button type="button" data-preview="2" aria-controls="demo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-search"/></svg>
+            <span>Partial observability</span>
+            <strong>Active exploration</strong>
+          </button>
+        </div>
+        <div class="challenge" data-challenge="3">
+          <button type="button" data-preview="3" aria-controls="demo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-graph"/></svg>
+            <span>Growing visual context</span>
+            <strong>Spatial memory</strong>
+          </button>
+        </div>
+        <div class="challenge" data-challenge="4">
+          <button type="button" data-preview="4" aria-controls="demo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-eye"/></svg>
+            <span>Compounding errors</span>
+            <strong>Stop verification</strong>
+          </button>
+          <button type="button" data-correction aria-label="Watch a rejected stop in a separate episode" aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M10 9l6 6m0-6-6 6"/></svg>
+            <span>Rejected stop</span>
+          </button>
+        </div>
+      </div>
+      <div id="demo" class="replay" role="group" aria-label="LHPR-VLN trajectory replay" tabindex="-1">
+        <div class="replay-header">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <strong>LHPR-VLN</strong>
+          <span class="replay-meta">2 floors · 3 goals</span>
+          <div class="replay-tools">
+            <button type="button" data-reset aria-label="Reset scene view" title="Reset view" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.2 7"/></svg><span>Reset</span>
+            </button>
+            <button type="button" data-expand aria-label="Expand replay" aria-pressed="false" title="Expand">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>Expand</span>
+            </button>
+          </div>
+        </div>
+        <div class="replay-task">
+          <p class="demo-instruction">Go to the bedroom to find the <strong class="goal-book">book</strong>, then go to the dining room to find the <strong class="goal-table">dining table</strong>, next go to the kitchen to find the <strong class="goal-cup">cup</strong>.</p>
+          <div class="replay-goals" role="group" aria-label="Jump to a stop">
+            <button type="button" class="goal-book" disabled><b><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-book"/></svg></b>Book<span></span></button>
+            <button type="button" class="goal-table" disabled><b><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-table"/></svg></b>Dining table<span></span></button>
+            <button type="button" class="goal-cup" disabled><b><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-cup"/></svg></b>Cup<span></span></button>
+          </div>
+        </div>
+        <div class="replay-map">
+          <div class="replay-stage">
+            <picture>
+              <source media="(max-width: 969px)" srcset="media/demo/overview.webp">
+              <img class="replay-poster" src="media/demo/poster.webp" loading="lazy"
+                   alt="NavInOne starts downstairs, finds a book upstairs, then returns downstairs to find the dining table and cup.">
+            </picture>
+            <div class="decomposition" hidden></div>
+            <div class="stop-check" hidden></div>
+            <div class="region-pin" hidden></div>
+          </div>
+          <div class="map-tools">
+            <button type="button" class="load-replay">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+              <span>Load interactive replay</span>
+            </button>
+            <div class="replay-switch" role="group" aria-label="Floors" data-floors hidden>
+              <button type="button" data-floor="0" aria-pressed="true">Both floors</button>
+              <button type="button" data-floor="1" aria-pressed="false">Floor 1</button>
+              <button type="button" data-floor="2" aria-pressed="false">Floor 2</button>
+            </div>
+          </div>
+        </div>
+        <div class="replay-info">
+          <div class="replay-camera">
+            <div class="camera-header"><strong>Agent view</strong><span data-action></span></div>
+            <div class="rgb-frame">
+              <video muted playsinline preload="none" poster="media/demo/start.webp" aria-label="Front view from the recorded poses"></video>
+              <button type="button" data-retry-video hidden>Retry video</button>
+            </div>
+            <div class="replay-switch" role="group" aria-label="Agent camera" data-cameras hidden>
+              <button type="button" data-view="left" aria-pressed="false">Left</button>
+              <button type="button" data-view="front" aria-pressed="true">Front</button>
+              <button type="button" data-view="right" aria-pressed="false">Right</button>
+            </div>
+            <div class="visual-history" role="img" aria-label="Recent front views" hidden></div>
+          </div>
+          <div class="memory" hidden>
+            <div class="memory-heading"><strong>Spatial memory</strong><span></span></div>
+            <div class="memory-plot">
+              <svg class="connections" viewBox="0 0 360 174" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <div class="association" hidden></div>
+          </div>
+        </div>
+        <div class="replay-sequence" hidden>
+          <div class="replay-caption" role="status" aria-atomic="true"></div>
+          <div class="action-chunk" role="group" aria-label="Predicted actions"></div>
+        </div>
+        <div class="replay-bar" hidden>
+          <button type="button" data-play aria-label="Play" title="Play">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>
+          </button>
+          <input type="range" min="0" max="455" value="0" step="1" aria-label="Navigation step">
+          <output>Step 0 / 455</output>
+          <select aria-label="Playback speed">
+            <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+            <option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+        <div class="replay-message" role="status"></div>
+        <dialog class="correction" aria-label="Rejected stop, separate LHPR-VLN episode">
+          <form method="dialog"><strong>Rejected stop</strong><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-cross"/></svg></button></form>
+          <div class="correction-scene"></div>
+          <div class="replay-caption" role="status" aria-atomic="true"></div>
+          <div class="correction-actions"></div>
+          <div class="correction-footer"><span>LHPR-VLN · Batch 1 · Episode 10</span><button type="button">Replay</button></div>
+        </dialog>
+      </div>
+      <p class="demo-credit">NavInOne on <a href="https://hcplab-sysu.github.io/LH-VLN/">LHPR-VLN-114</a> · Replayed in Habitat-Sim · <a href="https://aihabitat.org/datasets/hm3d/">HM3D</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">terms</a>)</p>
+    </section>
+
     <section id="insights" class="shell section" aria-labelledby="insights-title">
       <h2 id="insights-title">Insights</h2>
       <div class="insights-grid">
@@ -173,78 +327,6 @@
           </figure>
         </article>
       </div>
-    </section>
-
-    <section id="demo" class="shell section" aria-labelledby="demo-title">
-      <h2 id="demo-title">Demo</h2>
-      <p class="demo-instruction">Go to the bedroom to find the <strong class="goal-book">book</strong>, then go to the dining room to find the <strong class="goal-table">dining table</strong>, next go to the kitchen to find the <strong class="goal-cup">cup</strong>.</p>
-      <div class="replay" role="group" aria-label="LHPR-VLN trajectory replay" tabindex="-1">
-        <div class="replay-header">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
-          <strong>LHPR-VLN</strong>
-          <span class="replay-meta">2 floors · 3 goals</span>
-          <div class="replay-tools">
-            <button type="button" data-reset aria-label="Reset scene view" title="Reset view" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.2 7"/></svg><span>Reset</span>
-            </button>
-            <button type="button" data-expand aria-label="Expand demo" aria-pressed="false" title="Expand">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>Expand</span>
-            </button>
-          </div>
-        </div>
-        <div class="replay-map">
-          <div class="replay-stage">
-            <picture>
-              <source media="(max-width: 969px)" srcset="media/demo/overview.webp">
-              <img class="replay-poster" src="media/demo/poster.webp" loading="lazy"
-                   alt="NavInOne starts downstairs, finds a book upstairs, then returns downstairs to find the dining table and cup.">
-            </picture>
-          </div>
-          <div class="map-tools">
-            <button type="button" class="load-replay">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
-              <span>Load interactive demo</span>
-            </button>
-            <div class="replay-switch" role="group" aria-label="Floors" data-floors hidden>
-              <button type="button" data-floor="0" aria-pressed="true">Both floors</button>
-              <button type="button" data-floor="1" aria-pressed="false">Floor 1</button>
-              <button type="button" data-floor="2" aria-pressed="false">Floor 2</button>
-            </div>
-          </div>
-        </div>
-        <div class="replay-info">
-          <div class="replay-camera">
-            <div class="camera-header"><strong>Agent view</strong><span data-action></span></div>
-            <div class="rgb-frame">
-              <video muted playsinline preload="none" poster="media/demo/start.webp" aria-label="Front view from the recorded poses"></video>
-              <button type="button" data-retry-video hidden>Retry video</button>
-            </div>
-            <div class="replay-switch" role="group" aria-label="Agent camera" data-cameras hidden>
-              <button type="button" data-view="left" aria-pressed="false">Left</button>
-              <button type="button" data-view="front" aria-pressed="true">Front</button>
-              <button type="button" data-view="right" aria-pressed="false">Right</button>
-            </div>
-          </div>
-          <div class="replay-goals" role="group" aria-label="Jump to a stop">
-            <button type="button" class="goal-book" disabled><b>1</b>Book<span></span></button>
-            <button type="button" class="goal-table" disabled><b>2</b>Dining table<span></span></button>
-            <button type="button" class="goal-cup" disabled><b>3</b>Cup<span></span></button>
-          </div>
-        </div>
-        <div class="replay-bar" hidden>
-          <button type="button" data-play aria-label="Play" title="Play">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>
-          </button>
-          <input type="range" min="0" max="455" value="0" step="1" aria-label="Navigation step">
-          <output>Step 0 / 455</output>
-          <select aria-label="Playback speed">
-            <option value="0.5">0.5×</option><option value="1" selected>1×</option>
-            <option value="2">2×</option><option value="4">4×</option>
-          </select>
-        </div>
-        <div class="replay-message" role="status"></div>
-      </div>
-      <p class="demo-credit">NavInOne on <a href="https://hcplab-sysu.github.io/LH-VLN/">LHPR-VLN-114</a> · Replayed in Habitat-Sim · <a href="https://aihabitat.org/datasets/hm3d/">HM3D</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">terms</a>)</p>
     </section>
 
     <section id="results" class="band" aria-labelledby="results-title">
