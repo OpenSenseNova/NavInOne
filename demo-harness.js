@@ -325,7 +325,8 @@ export function setupCorrection(panel, getData, pause) {
     const start=performance.now();
     let current=-1,show;
     function tick(time) {
-      const elapsed=(time-start)/4000;
+      // The first animation frame can predate the dialog's performance.now() sample.
+      const elapsed=Math.max(0,time-start)/4000;
       const i=Math.min(2,Math.floor(elapsed));
       const p=clamp(elapsed-i);
       if(i!==current) {
