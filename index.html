@@ -12,6 +12,8 @@
   <meta property="og:title" content="NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation">
   <meta property="og:description" content="NavInOne project page with navigation benchmarks, Galbot G1 demonstrations, the method framework, and NavInOne-Spatial dataset examples.">
   <meta property="og:image" content="https://navinone.pages.dev/media/teaser.webp">
+  <link rel="icon" href="media/icons/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="media/icons/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demo.css">
   <script src="site.js" defer></script>
@@ -25,9 +27,8 @@
       <nav aria-label="Page sections">
         <a href="#home">Home</a>
         <a href="#challenges">Challenges<span> &amp; Solutions</span></a>
-        <a href="#insights">Insights</a>
+        <a href="#method">Method &amp; Insights</a>
         <a href="#results">Experiments</a>
-        <a href="#method">Method</a>
         <a href="#data">Data</a>
       </nav>
     </div>
@@ -58,43 +59,38 @@
         <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span><span>‡ Project Leader</span></p>
       </div>
       <div class="resources" role="group" aria-label="Project resources">
-        <!-- When a resource is released, set its href and remove role and aria-disabled. -->
+        <!-- Add each public href here when available. The Data section mirrors these links. -->
         <a id="resource-arxiv" class="resource-button resource-primary" role="link" aria-disabled="true">
           <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10ZM13 3v7h7M8 14h8m-8 3h8"/>
           </svg>
           <span>arXiv</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="resource-code" class="resource-button" role="link" aria-disabled="true">
           <img class="resource-icon" src="media/icons/github.svg" alt="" width="22" height="22">
           <span>Code</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="resource-hugging-face-model" class="resource-button" role="link" aria-disabled="true"
            aria-label="Model on Hugging Face" title="Model on Hugging Face">
           <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
           <span>Model</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="resource-modelscope-model" class="resource-button" role="link" aria-disabled="true"
            aria-label="Model on ModelScope" title="Model on ModelScope">
           <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
           <span>Model</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="resource-hugging-face-data" class="resource-button" role="link" aria-disabled="true"
            aria-label="Data on Hugging Face" title="Data on Hugging Face">
           <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
           <span>Data</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="resource-modelscope-data" class="resource-button" role="link" aria-disabled="true"
            aria-label="Data on ModelScope" title="Data on ModelScope">
           <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
           <span>Data</span>
-          <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
+        <span class="resource-note">Resources coming soon</span>
       </div>
       <p id="project-intro" class="author-copy">
         We introduce <i>NavInOne</i>, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals.
@@ -132,40 +128,28 @@
         <path id="ni-check" d="M4 12l5 5L20 6"/>
         <path id="ni-cross" d="M6 6l12 12M18 6 6 18"/>
       </svg>
-      <div class="challenge-grid">
-        <div class="challenge" data-challenge="1">
-          <button type="button" data-preview="1" aria-controls="demo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-goals"/></svg>
-            <span>Cross-goal interference</span>
-            <strong>Subgoal decomposition</strong>
-          </button>
-        </div>
-        <div class="challenge" data-challenge="2">
-          <button type="button" data-preview="2" aria-controls="demo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-search"/></svg>
-            <span>Partial observability</span>
-            <strong>Active exploration</strong>
-          </button>
-        </div>
-        <div class="challenge" data-challenge="3">
-          <button type="button" data-preview="3" aria-controls="demo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-graph"/></svg>
-            <span>Growing visual context</span>
-            <strong>Spatial memory</strong>
-          </button>
-        </div>
-        <div class="challenge" data-challenge="4">
-          <button type="button" data-preview="4" aria-controls="demo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-eye"/></svg>
-            <span>Compounding errors</span>
-            <strong>Stop verification</strong>
-          </button>
-          <button type="button" data-correction aria-label="Watch a rejected stop in a separate episode" aria-haspopup="dialog">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M10 9l6 6m0-6-6 6"/></svg>
-            <span>Rejected stop</span>
-          </button>
-        </div>
-      </div>
+      <ul class="challenge-grid" aria-label="Challenges and the solutions shown in the replay">
+        <li class="challenge" data-challenge="1">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-goals"/></svg>
+          <span>Cross-goal interference</span>
+          <strong>Subgoal decomposition</strong>
+        </li>
+        <li class="challenge" data-challenge="2">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-search"/></svg>
+          <span>Partial observability</span>
+          <strong>Active exploration</strong>
+        </li>
+        <li class="challenge" data-challenge="3">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-graph"/></svg>
+          <span>Growing visual context</span>
+          <strong>Spatial memory</strong>
+        </li>
+        <li class="challenge" data-challenge="4">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ni-eye"/></svg>
+          <span>Compounding errors</span>
+          <strong>Stop verification</strong>
+        </li>
+      </ul>
       <div id="demo" class="replay" role="group" aria-label="LHPR-VLN trajectory replay" tabindex="-1">
         <div class="replay-header">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
@@ -199,17 +183,10 @@
             <div class="stop-check" hidden></div>
             <div class="region-pin" hidden></div>
           </div>
-          <div class="map-tools">
-            <button type="button" class="load-replay">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
-              <span>Load interactive replay</span>
-            </button>
-            <div class="replay-switch" role="group" aria-label="Floors" data-floors hidden>
-              <button type="button" data-floor="0" aria-pressed="true">Both floors</button>
-              <button type="button" data-floor="1" aria-pressed="false">Floor 1</button>
-              <button type="button" data-floor="2" aria-pressed="false">Floor 2</button>
-            </div>
-          </div>
+          <button type="button" class="load-replay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+            <span>Load interactive replay</span>
+          </button>
         </div>
         <div class="replay-info">
           <div class="replay-camera">
@@ -257,15 +234,33 @@
           <div class="correction-footer"><span>LHPR-VLN · Batch 1 · Episode 10</span><button type="button">Replay</button></div>
         </dialog>
       </div>
-      <p class="demo-credit">NavInOne on <a href="https://hcplab-sysu.github.io/LH-VLN/">LHPR-VLN-114</a> · Replayed in Habitat-Sim · <a href="https://aihabitat.org/datasets/hm3d/">HM3D</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">terms</a>)</p>
+      <div class="demo-footer">
+        <button type="button" data-correction aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>
+          Watch a rejected stop <span>Separate episode</span>
+        </button>
+        <p class="demo-credit">NavInOne on <a href="https://hcplab-sysu.github.io/LH-VLN/">LHPR-VLN-114</a> · Replayed in Habitat-Sim · <a href="https://aihabitat.org/datasets/hm3d/">HM3D</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">terms</a>)</p>
+      </div>
     </section>
 
-    <section id="insights" class="shell section" aria-labelledby="insights-title">
-      <h2 id="insights-title">Insights</h2>
-      <div class="insights-grid">
-        <article class="insight">
-          <h3>Capability ablations</h3>
-          <p>The model completed fewer goal sequences when we removed supervision and disabled inference functions for any one of subgoal decomposition, spatial understanding, or visual stop verification. Every variant retained action prediction.</p>
+    <section id="method" class="shell section" aria-labelledby="method-title">
+      <h2 id="method-title">Method &amp; Insights</h2>
+      <div class="method-grid">
+        <figure class="paper-figure">
+          <img src="media/framework.webp" width="2200" height="955" loading="lazy"
+               alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
+        </figure>
+        <p id="method-intro" class="author-copy">
+          <i>NavInOne</i> jointly trains a single multimodal model <i>π</i><sub>θ</sub> to decompose instructions into ordered subgoals, identify and associate regions, predict actions, and verify proposed stops from visual observations.
+          A runtime harness uses the spatial judgments to update persistent memory <i>M</i><sub>t</sub>, tracks the ordered subgoal sequence <i>S</i> = [<i>s</i><sub>1</sub>, …, <i>s</i><sub>K</sub>] and active subgoal <i>s</i><sub>k</sub>, and executes the model's decisions.
+        </p>
+      </div>
+      <section id="insights" aria-label="Insights">
+        <article class="insight" data-topic="Capabilities">
+          <div>
+            <h3>Each sub-capability strengthens NavInOne</h3>
+            <p>We removed subgoal decomposition, spatial understanding, or visual stop verification from both training and inference, one at a time. All variants retained action prediction.</p>
+          </div>
           <figure class="paper-figure insight-figure">
             <picture>
               <source media="(max-width: 599px)" srcset="media/insights/capability-ablation-mobile.webp" width="688" height="432">
@@ -274,9 +269,11 @@
             </picture>
           </figure>
         </article>
-        <article class="insight">
-          <h3>Joint training improves coordination at inference</h3>
-          <p>One model trained on all four capabilities completed more goal sequences than a system of four independently trained models. Both used the same initialization, training data, training budget, and execution harness.</p>
+        <article class="insight" data-topic="Coordination">
+          <div>
+            <h3>Joint training improves coordination at inference</h3>
+            <p>One model trained on all four capabilities completed more goal sequences than a system of four independently trained models. Both used the same initialization, training data, training budget, and execution harness.</p>
+          </div>
           <figure class="paper-figure insight-figure">
             <picture>
               <source media="(max-width: 599px)" srcset="media/insights/coordination-mobile.webp" width="688" height="340">
@@ -285,9 +282,11 @@
             </picture>
           </figure>
         </article>
-        <article class="insight insight-accuracy">
-          <h3>Higher accuracy with joint training</h3>
-          <p>Training the three tasks together improved accuracy on spatial understanding and visual stop verification. Subgoal decomposition was already at the ceiling with separate training.</p>
+        <article class="insight insight-accuracy" data-topic="Accuracy">
+          <div>
+            <h3>Higher accuracy with joint training</h3>
+            <p>Training the three tasks together improved accuracy on spatial understanding and visual stop verification. Subgoal decomposition was already at the ceiling with separate training.</p>
+          </div>
           <table data-tex-label="tab:joint-training">
             <caption><span class="table-title">Capability accuracy (%)</span></caption>
             <thead>
@@ -304,9 +303,11 @@
             </tbody>
           </table>
         </article>
-        <article class="insight">
-          <h3>Depth-first search provides stronger supervision</h3>
-          <p>Both runs used the same training episodes and settings. The model trained on depth-first search trajectories had higher full-sequence and independent subgoal success than the model trained on shortest paths.</p>
+        <article class="insight" data-topic="Exploration">
+          <div>
+            <h3>Depth-first search provides stronger supervision</h3>
+            <p>Both runs used the same training episodes and settings. The model trained on depth-first search trajectories had higher full-sequence and independent subgoal success than the model trained on shortest paths.</p>
+          </div>
           <figure class="paper-figure insight-figure">
             <picture>
               <source media="(max-width: 599px)" srcset="media/insights/trajectory-supervision-mobile.webp" width="688" height="340">
@@ -315,9 +316,11 @@
             </picture>
           </figure>
         </article>
-        <article class="insight">
-          <h3>Joint training mitigates exposure bias</h3>
-          <p>Full-sequence success fell when we replaced the model's predicted subgoals, spatial memory, or both with ground truth at inference. Training had used ground truth for both inputs.</p>
+        <article class="insight" data-topic="Exposure bias">
+          <div>
+            <h3>Joint training mitigates exposure bias</h3>
+            <p>Full-sequence success fell when we replaced the model's predicted subgoals, spatial memory, or both with ground truth at inference. Training had used ground truth for both inputs.</p>
+          </div>
           <figure class="paper-figure insight-figure">
             <picture>
               <source media="(max-width: 599px)" srcset="media/insights/ground-truth-mobile.webp" width="688" height="432">
@@ -326,14 +329,133 @@
             </picture>
           </figure>
         </article>
-      </div>
+      </section>
     </section>
 
     <section id="results" class="band" aria-labelledby="results-title">
       <div class="shell section">
         <h2 id="results-title">Experiments</h2>
-        <div class="experiment-grid">
-          <div class="benchmark-results">
+        <section id="robot" aria-labelledby="robot-title">
+          <h3 id="robot-title">Real-world navigation</h3>
+          <p>We directly deploy the model from our main experiments on a Galbot G1 robot for tasks modeled on LHPR-VLN.</p>
+          <div class="gallery" role="region" aria-label="Real-world episodes" aria-roledescription="carousel" tabindex="0" hidden>
+            <div class="gallery-stage">
+              <button type="button" class="neighbor previous" aria-label="Previous episode">
+                <img alt="" draggable="false" loading="lazy">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>
+              </button>
+              <div class="gallery-player">
+                <video controls playsinline muted preload="none" aria-describedby="episode-instruction"></video>
+                <button type="button" class="replay-episode" hidden>Replay</button>
+              </div>
+              <button type="button" class="neighbor next" aria-label="Next episode">
+                <img alt="" draggable="false" loading="lazy">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="gallery-caption" aria-live="polite" aria-atomic="true">
+              <div class="episode-label"></div>
+              <p id="episode-instruction"></p>
+              <div class="gallery-meta"><span></span><a>Open MP4 ↗</a></div>
+            </div>
+          </div>
+          <ol class="robot-grid" role="list">
+            <li>
+              <a class="episode" href="media/e1.mp4" data-height="908" data-instruction="go to the kitchen to find the refrigerator, then go to the kitchen to find the microwave"
+                 aria-label="Play E1, Refrigerator → microwave">
+                <span class="episode-cover">
+                  <img src="media/e1.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E1</strong> <span>Refrigerator → microwave</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e2.mp4" data-height="908" data-instruction="go to the living room to find the sofa, then go to the hallway to find the chair"
+                 aria-label="Play E2, Sofa → chair">
+                <span class="episode-cover">
+                  <img src="media/e2.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E2</strong> <span>Sofa → chair</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e3.mp4" data-height="908" data-instruction="go to the meeting room to find the tv, then go to the meeting room to find the plant"
+                 aria-label="Play E3, TV → plant">
+                <span class="episode-cover">
+                  <img src="media/e3.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E3</strong> <span>TV → plant</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e4.mp4" data-height="948" data-instruction="go to the kitchen to find the sink, then go to the living room to find the table, then go to the hallway to find the sofa"
+                 aria-label="Play E4, Sink → table → sofa">
+                <span class="episode-cover">
+                  <img src="media/e4.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E4</strong> <span>Sink → table → sofa</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e5.mp4" data-height="948" data-instruction="go to the hallway to find the chair, then go to the meeting room to find the table, then go to the meeting room to find the sofa"
+                 aria-label="Play E5, Chair → table → sofa">
+                <span class="episode-cover">
+                  <img src="media/e5.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E5</strong> <span>Chair → table → sofa</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e7.mp4" data-height="948" data-instruction="go to the meeting room to find the chair, then go to the hallway to find the sofa, then go to the living room to find the tv"
+                 aria-label="Play E7, Chair → sofa → TV">
+                <span class="episode-cover">
+                  <img src="media/e7.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E7</strong> <span>Chair → sofa → TV</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e8.mp4" data-height="988" data-instruction="go to the kitchen to find the chair, then go to the living room to find the bookshelf, then go to the hallway to find the chair, then go to the meeting room to find the plant"
+                 aria-label="Play E8, Chair → bookshelf → chair → plant">
+                <span class="episode-cover">
+                  <img src="media/e8.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E8</strong> <span>Chair → bookshelf → chair → plant</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e9.mp4" data-height="988" data-instruction="go to the living room to find the table, then go to the kitchen to find the microwave, then go to the kitchen to find the sink, then go to the living room to find the tv"
+                 aria-label="Play E9, Table → microwave → sink → TV">
+                <span class="episode-cover">
+                  <img src="media/e9.webp" width="768" height="768" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E9</strong> <span>Table → microwave → sink → TV</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="episode" href="media/e10.mp4" data-height="988" data-instruction="go to the hallway to find the sofa, then go to the kitchen to find the refrigerator, then go to the meeting room to find the plant, then go to the hallway to find the chair"
+                 aria-label="Play E10, Sofa → refrigerator → plant → chair">
+                <span class="episode-cover">
+                  <img src="media/e10.webp" width="560" height="560" loading="lazy" alt="">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </span>
+                <span class="episode-label"><strong>E10</strong> <span>Sofa → refrigerator → plant → chair</span></span>
+              </a>
+            </li>
+          </ol>
+        </section>
+
+        <h3 id="benchmark-title">Benchmark results</h3>
+        <div class="benchmark-results">
+          <div>
             <table data-tex-label="tab:lhpr-main">
               <caption><span class="table-title">LHPR-VLN-114</span><span class="table-summary">
                 The agentic baselines achieve higher SR, reaching 2.63% for GPT-5.6 Sol and 5.26% for Claude Opus 5.
@@ -371,7 +493,8 @@
                 <tr class="ours"><th scope="row"><strong>NavInOne</strong></th><td><strong>11.40</strong></td><td><strong>31.63</strong></td><td><strong>25.77</strong></td><td><strong>27.20</strong></td></tr>
               </tbody>
             </table>
-
+          </div>
+          <div>
             <table data-tex-label="tab:multion-main">
               <caption><span class="table-title">MultiON 2.0 Validation</span><span class="table-summary">
                 <i>NavInOne</i> improves Success over MOPA by 7.81–12.57 percentage points across all four settings.
@@ -404,126 +527,28 @@
             </table>
             <p class="table-note">CYL = Cylinder, NAT = Natural.</p>
           </div>
-
-          <section id="robot" aria-labelledby="robot-title">
-            <h3 id="robot-title">Real-world navigation</h3>
-            <p>We directly deploy the model from our main experiments on a Galbot G1 robot for tasks modeled on LHPR-VLN.</p>
-            <ol class="robot-grid" role="list">
-              <li>
-                <a class="episode" href="media/e1.mp4" data-instruction="go to the kitchen to find the refrigerator, then go to the kitchen to find the microwave"
-                   aria-label="Play E1, Refrigerator → microwave">
-                  <span class="episode-cover">
-                    <img src="media/e1.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E1</strong> <span>Refrigerator → microwave</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e2.mp4" data-instruction="go to the living room to find the sofa, then go to the hallway to find the chair"
-                   aria-label="Play E2, Sofa → chair">
-                  <span class="episode-cover">
-                    <img src="media/e2.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E2</strong> <span>Sofa → chair</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e3.mp4" data-instruction="go to the meeting room to find the tv, then go to the meeting room to find the plant"
-                   aria-label="Play E3, TV → plant">
-                  <span class="episode-cover">
-                    <img src="media/e3.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E3</strong> <span>TV → plant</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e4.mp4" data-instruction="go to the kitchen to find the sink, then go to the living room to find the table, then go to the hallway to find the sofa"
-                   aria-label="Play E4, Sink → table → sofa">
-                  <span class="episode-cover">
-                    <img src="media/e4.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E4</strong> <span>Sink → table → sofa</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e5.mp4" data-instruction="go to the hallway to find the chair, then go to the meeting room to find the table, then go to the meeting room to find the sofa"
-                   aria-label="Play E5, Chair → table → sofa">
-                  <span class="episode-cover">
-                    <img src="media/e5.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E5</strong> <span>Chair → table → sofa</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e7.mp4" data-instruction="go to the meeting room to find the chair, then go to the hallway to find the sofa, then go to the living room to find the tv"
-                   aria-label="Play E7, Chair → sofa → TV">
-                  <span class="episode-cover">
-                    <img src="media/e7.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E7</strong> <span>Chair → sofa → TV</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e8.mp4" data-instruction="go to the kitchen to find the chair, then go to the living room to find the bookshelf, then go to the hallway to find the chair, then go to the meeting room to find the plant"
-                   aria-label="Play E8, Chair → bookshelf → chair → plant">
-                  <span class="episode-cover">
-                    <img src="media/e8.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E8</strong> <span>Chair → bookshelf → chair → plant</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e9.mp4" data-instruction="go to the living room to find the table, then go to the kitchen to find the microwave, then go to the kitchen to find the sink, then go to the living room to find the tv"
-                   aria-label="Play E9, Table → microwave → sink → TV">
-                  <span class="episode-cover">
-                    <img src="media/e9.webp" width="768" height="768" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E9</strong> <span>Table → microwave → sink → TV</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="episode" href="media/e10.mp4" data-instruction="go to the hallway to find the sofa, then go to the kitchen to find the refrigerator, then go to the meeting room to find the plant, then go to the hallway to find the chair"
-                   aria-label="Play E10, Sofa → refrigerator → plant → chair">
-                  <span class="episode-cover">
-                    <img src="media/e10.webp" width="560" height="560" loading="lazy" alt="">
-                    <span class="play-mark" aria-hidden="true"></span>
-                  </span>
-                  <span class="episode-label"><strong>E10</strong> <span>Sofa → refrigerator → plant → chair</span></span>
-                </a>
-              </li>
-            </ol>
-          </section>
         </div>
       </div>
     </section>
 
-    <section id="method" class="shell section" aria-labelledby="method-title">
-      <h2 id="method-title">Method</h2>
-      <div class="method-grid">
-        <figure class="paper-figure">
-          <img src="media/framework.webp" width="2200" height="955" loading="lazy"
-               alt="A single multimodal model learns five supervision tasks. The runtime harness tracks state and spatial memory, predicts actions, and checks proposed stops before execution.">
-        </figure>
-        <p id="method-intro" class="author-copy">
-          <i>NavInOne</i> jointly trains a single multimodal model <i>π</i><sub>θ</sub> to decompose instructions into ordered subgoals, identify and associate regions, predict actions, and verify proposed stops from visual observations.
-          A runtime harness uses the spatial judgments to update persistent memory <i>M</i><sub>t</sub>, tracks the ordered subgoal sequence <i>S</i> = [<i>s</i><sub>1</sub>, …, <i>s</i><sub>K</sub>] and active subgoal <i>s</i><sub>k</sub>, and executes the model's decisions.
-        </p>
-      </div>
-    </section>
-
-    <section id="data" class="band" aria-labelledby="data-title">
+    <section id="data" aria-labelledby="data-title">
       <div class="shell section">
         <h2 id="data-title">Data</h2>
         <div class="data-overview">
-          <p>We construct <i>NavInOne-Spatial</i>, combining exploration demonstrations, spatial instance annotations, and five complementary QA tasks to supervise how an agent acquires evidence, retains spatial experience, and assesses task progression.</p>
+          <div class="dataset">
+            <p>We construct <i>NavInOne-Spatial</i>, combining exploration demonstrations, spatial instance annotations, and five complementary QA tasks to supervise how an agent acquires evidence, retains spatial experience, and assesses task progression.</p>
+            <div class="dataset-links" role="group" aria-label="Download NavInOne-Spatial">
+              <a class="resource-button" data-resource="resource-hugging-face-data" role="link" aria-disabled="true">
+                <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
+                Hugging Face
+              </a>
+              <a class="resource-button" data-resource="resource-modelscope-data" role="link" aria-disabled="true">
+                <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
+                ModelScope
+              </a>
+              <span class="resource-note">Downloads coming soon</span>
+            </div>
+          </div>
           <section class="pipeline" aria-labelledby="pipeline-title">
             <h3 id="pipeline-title">Spatial Topology Annotation Pipeline</h3>
             <figure class="paper-figure">
@@ -691,17 +716,29 @@
         </div>
       </div>
     </section>
+
+    <section id="citation" class="band" aria-labelledby="citation-title">
+      <div class="shell section">
+        <div class="citation-head">
+          <h2 id="citation-title">Citation</h2>
+          <button type="button" id="copy-bibtex" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@article{zuo2026navinone,
+  title   = {{NavInOne}: Joint Capability Learning for Sequential Multi-Object Navigation},
+  author  = {Zuo, Jing and Xiao, Hongcan and Yin, Wanqi and
+             Wen, Beichen and Qian, Oscar and Pan, Liang and
+             Yang, Lei and Cai, Zhongang and Qi, Yonggang},
+  journal = {arXiv},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
   </main>
 
-  <footer class="shell footer"><a href="#authors">Authors</a><a href="#home">Back to top ↑</a></footer>
-
-  <dialog id="robot-player" class="video-dialog" aria-labelledby="video-title" aria-describedby="video-instruction">
-    <div class="dialog-head">
-      <h2 id="video-title">Real-world navigation</h2>
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
-    </div>
-    <p id="video-instruction"></p>
-    <video controls playsinline preload="none" aria-labelledby="video-title"></video>
-  </dialog>
+  <footer class="shell footer">
+    <a href="#authors">Authors</a>
+    <a href="#citation">Citation</a>
+    <a href="#home">Back to top ↑</a>
+  </footer>
 </body>
 </html>

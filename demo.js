@@ -1,6 +1,6 @@
 import {createHarness, setupCorrection} from './demo-harness.js';
 
-// This player is independent of the real-robot video dialog.
+// This player is independent of the real-robot gallery.
 const panel = document.querySelector('.replay');
 const find = selector => panel.querySelector(selector);
 const stage = find('.replay-stage');
@@ -17,7 +17,6 @@ const counter = find('output');
 const message = find('.replay-message');
 const goals = [...panel.querySelectorAll('.replay-goals button')];
 let harness, insert, decisionRequest, introShown=false;
-let previewExploration=false;
 // Hold the completed illustration before it folds back into the replay.
 // Durations are in milliseconds. The source video and step timestamps never change.
 const cues=new Map([[0,{motion:3000,at:.67,hold:2200}]]);
@@ -33,31 +32,17 @@ const views = new Map([['front', find('video')]]);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let video = views.get('front');
 let data, scene, frameRequest;
-let floor = 0, step = 0, currentView = 'front';
+let step = 0, currentView = 'front';
 let switchId = 0, pendingTime = 0, resumeAfterSwitch = false;
 const sources = new Map();
 
-function selectChoice(attribute, value) {
-  for (const choice of panel.querySelectorAll('[data-' + attribute + ']')) {
-    choice.setAttribute('aria-pressed', choice.dataset[attribute] === String(value));
-  }
-}
-
-function setFloor(value) {
-  floor = value;
-  scene?.setFloor(value);
-  selectChoice('floor', value);
-}
-
 // At a decision boundary, hold the last observation until the recorded
 // comparison or STOP check completes. Video timestamps remain unchanged.
-function beginInsert(index, resume) {
+function beginInsert(index) {
   video.pause();
   cancelAnimationFrame(frameRequest);
-  const before=Math.max(0,index-1);
-  if (floor && !scene.containsStep(before)) setFloor(0);
-  seek(before);
-  insert={index,resume,elapsed:0,paint:harness.begin(index),running:true};
+  seek(Math.max(0,index-1));
+  insert={index,elapsed:0,paint:harness.begin(index),running:true};
   if(!index) introShown=true;
   updatePlayButton();
   runInsert();
@@ -78,14 +63,9 @@ function runInsert() {
       clip.frame=requestAnimationFrame(paint);
       return;
     }
-    // Keep the last exploration frame paused. Play then continues at the next action.
-    if(previewExploration) {
-      previewExploration=false;
-      return pause();
-    }
     clearInsert();
     seek(clip.index,true);
-    if(clip.resume) play();
+    play();
   }
   paint(clip.last);
   updatePlayButton();
@@ -109,7 +89,6 @@ function pause() {
 function locate(index, name, automatic=false) {
   if(!scene) return;
   if(!automatic) pause();
-  if(!scene.containsStep(index)) setFloor(0);
   scene.locate(index,name);
 }
 function showStep(index, fraction = 0, animate = false) {
@@ -146,7 +125,7 @@ function sync() {
   while (data.steps[i+1]?.frame <= frame + .001) i++;
   if (!video.paused && i>step) {
     for(let n=step+1;n<=i;n++) {
-      if(cues.has(n)) return beginInsert(n,true);
+      if(cues.has(n)) return beginInsert(n);
     }
   }
   const next = data.steps[i+1];
@@ -180,10 +159,8 @@ function seek(index, animate=false) {
 function jump(index) {
   clearInsert();
   pause();
-  previewExploration=false;
   if (!data.steps[index]) return;
   if(!index) introShown=false;
-  if (floor && !scene.containsStep(index)) setFloor(0);
   seek(index);
 }
 function play() {
@@ -227,7 +204,9 @@ async function connectCamera(view, retry = false) {
   }
   video = views.get(view);
   currentView = view;
-  selectChoice('view', view);
+  for (const choice of panel.querySelectorAll('[data-view]')) {
+    choice.setAttribute('aria-pressed', choice.dataset.view === view);
+  }
   video.hidden = false;
   retryVideo.hidden = true;
   if (!video.dataset.connected) {
@@ -291,9 +270,8 @@ async function connectCamera(view, retry = false) {
 function fallback() {
   scene?.dispose();
   scene = null;
-  floor = 0;
   poster.hidden = false;
-  find('[data-floors]').hidden = resetButton.hidden = true;
+  resetButton.hidden = true;
   message.textContent = 'Showing the full route while 3D is unavailable.';
   loadButton.querySelector('span').textContent = 'Retry 3D view';
   loadButton.hidden = false;
@@ -340,10 +318,8 @@ async function load() {
     const {createScene} = await import('./demo-scene.js');
     scene = await createScene(stage, data, jump, fallback);
     scene.update(step, 0);
-    floor = 0;
-    selectChoice('floor', floor);
     poster.hidden = loadButton.hidden = true;
-    find('[data-floors]').hidden = resetButton.hidden = false;
+    resetButton.hidden = false;
   } catch (error) {
     console.warn('3D scene unavailable',error);
     fallback();
@@ -354,34 +330,9 @@ async function load() {
 }
 
 setupCorrection(panel,getDecisions,pause);
-for (const button of document.querySelectorAll('[data-preview]')) {
-  button.addEventListener('click',async()=>{
-    if(loadButton.disabled) return;
-    if(!data) await load();
-    if(!data) return;
-    const n=Number(button.dataset.preview);
-    panel.scrollIntoView({block:'nearest'});
-    // Short screens may fit only the scene or the panorama comparison at once.
-    find(n===3 ? '.replay-info' : '.replay-caption').scrollIntoView({block:'nearest'});
-    jump(0);
-    setFloor(0);
-    if(n===2) {
-      introShown=true;
-      previewExploration=true;
-      seek(1);
-      play();
-    } else {
-      beginInsert(n===1 ? 0 : n===3 ? data.decisions.matches[0].step : data.goals[0].step,false);
-    }
-    playButton.focus({preventScroll:true});
-  });
-}
 loadButton.addEventListener('click',load);
-resetButton.addEventListener('click', () => setFloor(0));
+resetButton.addEventListener('click', () => scene?.resetView());
 retryVideo.addEventListener('click', () => connectCamera(currentView,true));
-find('[data-floors]').addEventListener('click', e => {
-  if (e.target.dataset.floor) setFloor(Number(e.target.dataset.floor));
-});
 find('[data-cameras]').addEventListener('click', e => {
   if (e.target.dataset.view) connectCamera(e.target.dataset.view);
 });
@@ -389,7 +340,7 @@ playButton.addEventListener('click', () => {
   if (insert) return insert.running ? pause() : runInsert();
   if (!video.paused) return pause();
   if (step === data.steps.length-1) jump(0);
-  if (step===0 && !introShown) return beginInsert(0,true);
+  if (step===0 && !introShown) return beginInsert(0);
   play();
 });
 speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });

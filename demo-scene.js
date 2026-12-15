@@ -162,6 +162,7 @@ export async function createScene(stage, data, jump, lost) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', 'Two-floor navigation scene with a robot dog representing the agent. Drag to rotate and scroll to zoom.');
   const scene = new T.Scene();
@@ -190,6 +191,7 @@ export async function createScene(stage, data, jump, lost) {
   controls.minZoom = .83;
   controls.maxZoom = 3;
   controls.rotateSpeed = .65;
+  controls.minPolarAngle = 1.04;
   controls.maxPolarAngle = 1.27;
   controls.enableZoom = false;
   canvas.addEventListener('pointerdown', () => { controls.enableZoom = true; }, true);
@@ -266,8 +268,7 @@ export async function createScene(stage, data, jump, lost) {
   let located, markerTimer;
   const rotations = data.steps.map(step => new T.Quaternion().fromArray(step.rotation));
   const projected = new T.Vector3();
-  let width, height, floor = 0, index = 0, part = 0;
-  const visible = p => !floor || (floor === 1 ? p.y <= gap/2 : p.y >= gap/2);
+  let width, height, index = 0, part = 0;
   function screen(p) {
     projected.copy(p).project(camera);
     return [(1+projected.x)*width/2,(1-projected.y)*height/2];
@@ -280,7 +281,6 @@ export async function createScene(stage, data, jump, lost) {
     const next = Math.min(index+1,points.length-1);
     agent.position.lerpVectors(points[index],points[next],part);
     agent.quaternion.slerpQuaternions(rotations[index],rotations[next],part);
-    agent.visible = visible(agent.position);
     const pxPerMeter = height * camera.zoom / (camera.top-camera.bottom);
     const minSize = width < 460 ? 34 : 48;
     const scale = T.MathUtils.clamp(minSize / pxPerMeter, .88, 1.65);
@@ -292,7 +292,7 @@ export async function createScene(stage, data, jump, lost) {
     const clamp=T.MathUtils.clamp;
     const margin=Math.min(width*.42,143);
     const bx=clamp(ax,margin,width-margin);
-    bubble.style.left=(agent.visible?bx:width/2)+'px';
+    bubble.style.left=bx+'px';
     // Upper-floor stops on small screens leave no room above the robot.
     const below=ay-size*.95<132 && ay<height*.6;
     bubble.classList.toggle('below',below);
@@ -300,33 +300,27 @@ export async function createScene(stage, data, jump, lost) {
     bubble.style.setProperty('--tip',clamp(ax-bx,18-margin,margin-18)+'px');
     if(located) {
       const [mx,my]=screen(located);
-      marker.hidden=!visible(located);
       place(marker,clamp(mx,44,width-44),clamp(my,38,height-20));
     }
-    if (agent.visible) {
-      renderer.autoClear = false;
-      renderer.clearDepth();
-      renderer.render(foreground,camera);
-      renderer.autoClear = true;
-      cutout.setAttribute('cx',ax);
-      cutout.setAttribute('cy',ay - .28*size);
-      const [hx,hy] = screen(sensor.set(0,.63,-.44).applyMatrix4(agent.matrixWorld));
-      headCutout.setAttribute('cx',hx);
-      headCutout.setAttribute('cy',hy);
-    }
-    cutout.setAttribute('r',agent.visible ? size*.54 : 0);
-    headCutout.setAttribute('r',agent.visible ? size*.22 : 0);
+    renderer.autoClear = false;
+    renderer.clearDepth();
+    renderer.render(foreground,camera);
+    renderer.autoClear = true;
+    cutout.setAttribute('cx',ax);
+    cutout.setAttribute('cy',ay - .28*size);
+    const [hx,hy] = screen(sensor.set(0,.63,-.44).applyMatrix4(agent.matrixWorld));
+    headCutout.setAttribute('cx',hx);
+    headCutout.setAttribute('cy',hy);
+    cutout.setAttribute('r',size*.54);
+    headCutout.setAttribute('r',size*.22);
     for (const route of routes) {
-      let d = '', penDown = false;
+      let d = '';
       const end = Math.min(index,route.end);
       for (let i=route.start; i<=end; i++) {
-        const point = points[i];
-        if (!visible(point)) { penDown=false; continue; }
-        const [x,y]=screen(point);
-        d += (penDown ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-        penDown=true;
+        const [x,y]=screen(points[i]);
+        d += (i===route.start ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
       }
-      if (part && penDown && index < route.end && agent.visible) d+='L'+screen(agent.position).join(',');
+      if (part && d && index < route.end) d+='L'+screen(agent.position).join(',');
       for (const path of route.paths) path.setAttribute('d',d);
     }
     leader.removeAttribute('d');
@@ -335,8 +329,8 @@ export async function createScene(stage, data, jump, lost) {
       const step = stops[i-1] || 0;
       const pos = points[step];
       let [x,y] = screen(pos);
-      const nearAgent = agent.visible && Math.hypot(ax-x,ay-y) < .76*size;
-      pin.hidden = index < step || !visible(pos) || (!i && nearAgent);
+      const nearAgent = Math.hypot(ax-x,ay-y) < .76*size;
+      pin.hidden = index < step || (!i && nearAgent);
       if (pin.hidden) return;
       if (nearAgent) {
         // Keep the verified stop clickable above the robot while it waits.
@@ -345,7 +339,7 @@ export async function createScene(stage, data, jump, lost) {
         y = top - 11;
       }
       // The starting position is only 59 cm from the second stop.
-      if (!i && index >= stops[1] && visible(points[stops[1]])) {
+      if (!i && index >= stops[1]) {
         const [sx,sy] = screen(points[stops[1]]);
         const distance = Math.hypot(x-sx,y-sy);
         const spacing = width < 460 ? 25 : 33;
@@ -359,8 +353,6 @@ export async function createScene(stage, data, jump, lost) {
       place(pin,x,y);
     });
     labels.forEach((label,i) => {
-      label.hidden = !!floor;
-      if (floor) return;
       if (width < 600) place(label, width - (width < 460 ? 48 : 64), i ? 20 : height*.625);
       else place(label, 68, height*(i ? .1 : .566));
     });
@@ -374,7 +366,6 @@ export async function createScene(stage, data, jump, lost) {
     camera.updateMatrixWorld();
     let x = 0, y = 0;
     for (const level of [lower,upper]) {
-      if (!level.visible) continue;
       const vertices = level.geometry.attributes.position;
       viewMatrix.multiplyMatrices(camera.matrixWorldInverse,level.matrixWorld);
       for (let i=0; i<vertices.count; i++) {
@@ -383,7 +374,7 @@ export async function createScene(stage, data, jump, lost) {
         y = Math.max(y,Math.abs(projected.y));
       }
     }
-    const size = Math.max((floor ? 8.6 : 12.4)/height, 2.08*x/width, 2.08*y/height);
+    const size = Math.max(12.4/height, 2.08*x/width, 2.08*y/height);
     camera.left = -size*width/2; camera.right = -camera.left;
     camera.top = size*height/2; camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
@@ -398,17 +389,10 @@ export async function createScene(stage, data, jump, lost) {
     routes.forEach(({paths}) => paths.forEach((p,i) => p.setAttribute('stroke-width', Math.min(i ? 4 : 7, width/(i ? 152 : 85)))));
     frameBuilding();
   }
-  function setFloor(value) {
-    floor = value;
-    lower.visible = value!==2;
-    upper.visible = value!==1;
-    stairs.visible = !value;
-    controls.minPolarAngle = value ? .28 : 1.04;
-    renderer.shadowMap.needsUpdate = true;
+  function resetView() {
     controls.target.copy(center);
-    controls.target.y = (value ? (value-1)*gap : gap/2) + .57;
-    if (value === 1) controls.target.x -= .84;
-    camera.position.copy(controls.target).add(new T.Vector3(6.75,value ? 18 : 11.8,20));
+    controls.target.y = gap/2 + .57;
+    camera.position.copy(controls.target).add(new T.Vector3(6.75,11.8,20));
     camera.zoom = 1;
     controls.update();
     resize();
@@ -418,18 +402,18 @@ export async function createScene(stage, data, jump, lost) {
   observer.observe(stage);
   controls.addEventListener('change',frameBuilding);
   canvas.addEventListener('webglcontextlost', lost);
-  setFloor(0);
+  resetView();
   return {
-    setFloor,
+    resetView,
     locate(step,title) {
       located=points[step];
       if(camera.zoom>1) {camera.zoom=1;camera.updateProjectionMatrix();}
       marker.textContent=title;
+      marker.hidden=false;
       clearTimeout(markerTimer);
       draw();
       markerTimer=setTimeout(()=>{located=null;marker.hidden=true;},1850);
     },
-    containsStep: step => visible(points[step]),
     update(step, fraction) {
       index = step;
       part = fraction;

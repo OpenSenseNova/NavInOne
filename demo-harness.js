@@ -45,16 +45,25 @@ function row(el, actions) {
   for (const action of actions) {
     const cell=element(el,'span', action);
     cell.title=labels[action];
-    cell.append(icon(action),icon('check'));
+    cell.append(icon(action));
   }
   el.setAttribute('aria-label',actions.map(a=>labels[a]).join(', '));
 }
 
-function highlight(el, current, verified=false) {
+function highlight(el, current, verdict='') {
   Array.from(el.children).forEach((cell,i)=>{
     cell.classList.toggle('past', i<current);
     cell.classList.toggle('now', i===current);
-    cell.classList.toggle('verified', i===current && verified);
+    if (!cell.classList.contains('stop')) return;
+    // Scrubbing back within this chunk must restore the pending stop icon.
+    const result=i===current ? verdict : '';
+    const symbol=result==='verified'?'check':result==='rejected'?'cross':'stop';
+    const use=cell.querySelector('use');
+    if (use.getAttribute('href')==='#ni-'+symbol) return;
+    use.setAttribute('href','#ni-'+symbol);
+    cell.classList.toggle('verified',result==='verified');
+    cell.classList.toggle('rejected',result==='rejected');
+    cell.title=result ? 'Stop '+result : labels.stop;
   });
 }
 
@@ -174,10 +183,11 @@ export function createHarness(panel,data,locate,reduce) {
     }
     if (!index) select(1);
     else if (stop) select(4);
-    else if (data.steps[chunk.step-1].action==='stop') select(1);
-    else if (chunk.step===1 || chunk.region===chunks[at-1].region) select(2);
+    else if (index<explorationEnd) select(2);
+    else if (index<chunks[4].step) select(3);
+    else if (chunk.region===chunks[at-1].region) select(2);
     else select(3);
-    highlight(actions, Math.max(index-chunk.step,0),stop);
+    highlight(actions, index-chunk.step,stop?'verified':'');
     thumbs.forEach((thumb,i)=>{
       const frame=index-5+i;
       thumb.style.backgroundPosition=frame<0?'':(frame%24/23*100)+'% '+(Math.floor(frame/24)/18*100)+'%';
@@ -340,11 +350,11 @@ export function setupCorrection(panel, getData, pause) {
       show(p*1.42);
       if(i===2 && p>.54) {
         caption(status,'check','','Couch confirmed.',' The agent stops.','confirmed');
-        highlight(queue,0,true);
+        highlight(queue,0,'verified');
       }
       if(i<2 && p>.54) {
         caption(status,'cross','','Stop rejected.',' The agent plans new actions.','rejected');
-        if(p<.76) queue.firstChild.classList.add('veto');
+        if(p<.76) highlight(queue,0,'rejected');
         else {
           if(queue.children.length===1) row(queue,record.actions[i]);
           highlight(queue,Math.min(record.actions[i].length-1,Math.floor((p-.76)/.24*record.actions[i].length)));
