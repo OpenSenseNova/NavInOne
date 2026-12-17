@@ -1,0 +1,178 @@
+{
+  "lhpr-vln-added-part-000-nav": {
+    "source_dataset": "lhpr_vln_added_part_000",
+    "kind": "nav",
+    "source_count": 648801,
+    "whole_copies": 2,
+    "remainder_rows": 88024,
+    "seed": 14958325727683170398
+  },
+  "lhpr-vln-original-nav": {
+    "source_dataset": "lhpr_vln_original",
+    "kind": "nav",
+    "source_count": 48864,
+    "whole_copies": 2,
+    "remainder_rows": 6629,
+    "seed": 479772728694652655
+  },
+  "lhpr-vln-added-part-001-nav": {
+    "source_dataset": "lhpr_vln_added_part_001",
+    "kind": "nav",
+    "source_count": 825354,
+    "whole_copies": 2,
+    "remainder_rows": 111977,
+    "seed": 3939293083069528260
+  },
+  "lhpr-vln-added-part-000-subtask-split": {
+    "source_dataset": "lhpr_vln_added_part_000",
+    "kind": "subtask_split",
+    "source_count": 4558,
+    "whole_copies": 25,
+    "remainder_rows": 3311,
+    "seed": 4931154325498796079
+  },
+  "lhpr-vln-original-subtask-split": {
+    "source_dataset": "lhpr_vln_original",
+    "kind": "subtask_split",
+    "source_count": 411,
+    "whole_copies": 25,
+    "remainder_rows": 298,
+    "seed": 10606487546254910094
+  },
+  "lhpr-vln-added-part-001-subtask-split": {
+    "source_dataset": "lhpr_vln_added_part_001",
+    "kind": "subtask_split",
+    "source_count": 5000,
+    "whole_copies": 25,
+    "remainder_rows": 3632,
+    "seed": 16241753447983429961
+  },
+  "lhpr-vln-added-part-000-region-detection": {
+    "source_dataset": "lhpr_vln_added_part_000",
+    "kind": "region_detection",
+    "source_count": 248976,
+    "whole_copies": 1,
+    "remainder_rows": 224651,
+    "seed": 16531666236806584811
+  },
+  "lhpr-vln-original-region-detection": {
+    "source_dataset": "lhpr_vln_original",
+    "kind": "region_detection",
+    "source_count": 16291,
+    "whole_copies": 1,
+    "remainder_rows": 14699,
+    "seed": 1933823481415382361
+  },
+  "lhpr-vln-added-part-001-region-detection": {
+    "source_dataset": "lhpr_vln_added_part_001",
+    "kind": "region_detection",
+    "source_count": 277799,
+    "whole_copies": 1,
+    "remainder_rows": 250658,
+    "seed": 16419874931084331792
+  },
+  "lhpr-vln-added-part-000-subtask-judge": {
+    "source_dataset": "lhpr_vln_added_part_000",
+    "kind": "subtask_judge",
+    "source_count": 253168,
+    "whole_copies": 2,
+    "remainder_rows": 101350,
+    "seed": 1944394272792631846
+  },
+  "lhpr-vln-original-subtask-judge": {
+    "source_dataset": "lhpr_vln_original",
+    "kind": "subtask_judge",
+    "source_count": 20786,
+    "whole_copies": 2,
+    "remainder_rows": 8321,
+    "seed": 13713966081323166585
+  },
+  "lhpr-vln-added-part-001-subtask-judge": {
+    "source_dataset": "lhpr_vln_added_part_001",
+    "kind": "subtask_judge",
+    "source_count": 296285,
+    "whole_copies": 2,
+    "remainder_rows": 118610,
+    "seed": 2317073397780647321
+  },
+  "lhpr-vln-panoramas-same-region": {
+    "source_dataset": "lhpr_vln_panoramas",
+    "kind": "same_region",
+    "source_count": 2775700,
+    "whole_copies": 0,
+    "remainder_rows": 602585,
+    "seed": 15890369861943365556
+  },
+  "multion-added-nav": {
+    "source_dataset": "multion_added",
+    "kind": "nav",
+    "source_count": 1411609,
+    "whole_copies": 1,
+    "remainder_rows": 202521,
+    "seed": 16321490761312810800
+  },
+  "multion-original-nav": {
+    "source_dataset": "multion_original",
+    "kind": "nav",
+    "source_count": 1432955,
+    "whole_copies": 1,
+    "remainder_rows": 205583,
+    "seed": 16639404153627012742
+  },
+  "multion-added-subtask-split": {
+    "source_dataset": "multion_added",
+    "kind": "subtask_split",
+    "source_count": 4988,
+    "whole_copies": 25,
+    "remainder_rows": 3123,
+    "seed": 14705510197690590640
+  },
+  "multion-original-subtask-split": {
+    "source_dataset": "multion_original",
+    "kind": "subtask_split",
+    "source_count": 5020,
+    "whole_copies": 25,
+    "remainder_rows": 3143,
+    "seed": 12821738314524239264
+  },
+  "multion-added-region-detection": {
+    "source_dataset": "multion_added",
+    "kind": "region_detection",
+    "source_count": 536063,
+    "whole_copies": 1,
+    "remainder_rows": 20125,
+    "seed": 12268575046453752370
+  },
+  "multion-original-region-detection": {
+    "source_dataset": "multion_original",
+    "kind": "region_detection",
+    "source_count": 459630,
+    "whole_copies": 1,
+    "remainder_rows": 17256,
+    "seed": 16369196716066373887
+  },
+  "multion-added-subtask-judge": {
+    "source_dataset": "multion_added",
+    "kind": "subtask_judge",
+    "source_count": 398154,
+    "whole_copies": 1,
+    "remainder_rows": 283619,
+    "seed": 6930613430422539576
+  },
+  "multion-original-subtask-judge": {
+    "source_dataset": "multion_original",
+    "kind": "subtask_judge",
+    "source_count": 401198,
+    "whole_copies": 1,
+    "remainder_rows": 285788,
+    "seed": 15312580779718463197
+  },
+  "multion-panoramas-same-region": {
+    "source_dataset": "multion_panoramas",
+    "kind": "same_region",
+    "source_count": 2775700,
+    "whole_copies": 0,
+    "remainder_rows": 602585,
+    "seed": 10292730436207962648
+  }
+}
