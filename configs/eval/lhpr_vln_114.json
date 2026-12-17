@@ -1,0 +1,119 @@
+{
+  "benchmark": "lhpr_vln_114",
+  "settings": {
+    "lhpr_vln_114": {
+      "display_name": "LHPR-VLN 0708 Long-Horizon Test (Fixed)",
+      "simulator": "habitat_sim:v0_3_0",
+      "max_steps": 2000,
+      "dataset": {
+        "source": "local",
+        "path": "data/scenes",
+        "split": "lhpr_vln_114",
+        "episode_file": "data/navinone_spatial/tasks/test/lhpr_vln_114.jsonl"
+      },
+      "simulator_configs": {
+        "render_platform": "egl",
+        "screen_height": 512,
+        "screen_width": 512,
+        "device": "gpu",
+        "success_distance": 1.0,
+        "forward_step_size": 0.25,
+        "turn_angle": 30,
+        "target_region_mode": "single_region",
+        "sim_env_stop_feedback": false,
+        "sensors": {
+          "rgb": [
+            "front",
+            "left",
+            "right"
+          ],
+          "depth": [],
+          "semantic": false,
+          "third_person": false
+        },
+        "panorama_num_views": 12,
+        "panorama_yaw_step_deg": 30,
+        "panorama_reset_yaw": true,
+        "additional_deps": [],
+        "save_rgba": false,
+        "enhance_images": false,
+        "enhance_contrast": 1.5,
+        "enhance_resize_to": 366,
+        "fixed_object_success": true,
+        "panorama_front_only": true,
+        "region_segmentation_dir": "data/navinone_spatial/region_topology/hm3d",
+        "observation_image_format": "JPEG",
+        "enhance_panorama": false,
+        "panorama_sensor_height": 0.5,
+        "panorama_training_aligned": true,
+        "command_timeout": 900.0,
+        "save_images": false
+      },
+      "agent": {
+        "fallback_strategy": "reprompt",
+        "fallback_action": "move_forward",
+        "max_fallback_retries": 2,
+        "max_consecutive_fallbacks": 3,
+        "prompt_builder": "navinone._runtime.tasks.lhpr_vln.prompts.sft.LHPRVLNSFTPromptBuilder",
+        "prompt_builder_kwargs": {
+          "use_feedback": true,
+          "use_geo_distance": false,
+          "use_subtask_progress": true,
+          "use_agent_position": false,
+          "use_target_coordinate": false,
+          "use_depth": false,
+          "action_history_len": 20,
+          "chat_history": false,
+          "message_window_len": 5,
+          "window_size": 5,
+          "max_history_images": 20
+        },
+        "generation_kwargs": {
+          "temperature": 0,
+          "max_tokens": 4096,
+          "top_p": 0.95,
+          "skip_special_tokens": false
+        },
+        "nav_react": {
+          "invalid_streak_strategy": "force_escape",
+          "max_consecutive_invalid_actions": 3,
+          "forward_action": "move_forward",
+          "left_action": "turn_left",
+          "right_action": "turn_right",
+          "invalid_streak_seed": 42
+        },
+        "vlnagent": {
+          "capture_panorama": true,
+          "chat_retries": 3,
+          "debug_dump": false,
+          "enable_subtask_split": true,
+          "enable_subtask_verify": true,
+          "forward_action": "move_forward",
+          "history_size": 20,
+          "image_format": "JPEG",
+          "invalid_streak_seed": 42,
+          "invalid_streak_strategy": "force_escape",
+          "judge_absent_confirm_windows": 1,
+          "judge_empty_chunk_retries": 2,
+          "judge_num_history": 5,
+          "judge_protocol": "object_yes_no",
+          "judge_stop_only_fallback": "turn_left",
+          "left_action": "turn_left",
+          "max_consecutive_invalid_actions": 3,
+          "navigation_chunk_size": 5,
+          "navigation_protocol": "sft_action_tokens",
+          "panorama_dist_threshold_m": 2.0,
+          "panorama_step_threshold": 30,
+          "region_source": "model",
+          "right_action": "turn_right",
+          "same_region_always_check": true,
+          "same_region_source": "model",
+          "stuck_hard_limit": 3,
+          "stuck_translation_threshold_m": 0.05,
+          "enable_spatial_memory": true
+        }
+      },
+      "name": "lhpr_vln_114"
+    }
+  }
+}

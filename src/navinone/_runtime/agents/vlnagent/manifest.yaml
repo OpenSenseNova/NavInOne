@@ -1,0 +1,78 @@
+name: vlnagent
+description: |
+  agent4vln-style nav model with spatial memory + panorama scan.
+
+  Override these defaults in a task YAML under ``agent.vlnagent.*``, e.g.:
+    agent:
+      vlnagent:
+        history_size: 16
+        panorama_step_threshold: 50
+
+  Backend options:
+
+  Local vLLM (recommended for throughput):
+    vLLM must be launched with --limit-mm-per-prompt '{"image": 80}'
+    (same-region uses current 12 + candidate 12 = 24 images per call).
+
+  Cloud APIs (no local server needed):
+    export GOOGLE_API_KEY=<key>    # Gemini
+    export OPENAI_API_KEY=<key>    # OpenAI
+    Recommend --llm-kwargs '{"timeout": 300}' for Gemini when panorama
+    scans are enabled (up to 59 images ≈ 4 MB payload per call).
+agent_class: navinone._runtime.agents.vlnagent.agent.VLNAgent
+default_kwargs:
+  # Optional role -> endpoint mapping for specialist pipelines.
+  # Roles: nav, planner, region, same_region, judge. Unspecified roles use
+  # primary; explicitly named endpoints must exist (no fallback).
+  role_llm_aliases: null
+  history_size: 20
+  panorama_dist_threshold_m: 2.0
+  panorama_step_threshold: 30
+  # GT-region SFT tasks can disable 360-degree scans while retaining the
+  # textual spatial-memory graph built from bridge region metadata.
+  capture_panorama: true
+  stuck_hard_limit: 3
+  stuck_translation_threshold_m: 0.05
+  # Simulator-invalid fallback. Disabled by default for backwards
+  # compatibility; long-horizon tasks opt in explicitly.
+  invalid_streak_strategy: none
+  max_consecutive_invalid_actions: 0
+  forward_action: move_forward
+  left_action: turn_left
+  right_action: turn_right
+  invalid_streak_seed: 42
+  enable_subtask_verify: true
+  enable_subtask_split: true
+  # Clear goal-local state on simulator stage changes (including timeouts),
+  # retaining the model-generated plan and spatial graph.
+  reset_history_on_stage_change: false
+  # Disable region detection, panorama/same-region graph updates, and graph prompts.
+  enable_spatial_memory: true
+  chat_retries: 3
+  image_format: JPEG
+  # Protocol/source switches. Defaults preserve the vendored Agent4VLN
+  # behaviour; the 0708 mixed-checkpoint tasks override these explicitly.
+  navigation_protocol: agent4vln
+  navigation_chunk_size: 5
+  region_source: model
+  same_region_source: model
+  # When enabled for the SFT chunk protocol, run panorama/same-region handling
+  # after every valid chunk-boundary region prediction.
+  same_region_always_check: false
+  judge_protocol: agent4vln
+  judge_num_history: 5
+  judge_empty_chunk_retries: 2
+  # Number of step-shifted history windows checked by the mixed judge. Any
+  # visible verdict stops; an absent verdict requires every window to say no.
+  judge_absent_confirm_windows: 1
+  # 0730 default: turn after repeated judge-rejected stop-only chunks. Set to
+  # allow_stop to match the legacy NavReAct judge's bounded-loop fallback.
+  judge_stop_only_fallback: turn_left
+  # Task-specific SFT judge builders. Null preserves LHPR-VLN defaults.
+  judge_prompt_builder: null
+  same_region_prompt_builder: null
+  # When true (default), every act() emits a structured `agent_debug` block
+  # into trajectory.jsonl: spatial-memory snapshots, all LLM call
+  # prompt/response pairs, panorama tool payloads, override decisions.
+  # Set to false to record only the lightweight summary fields.
+  debug_dump: true
