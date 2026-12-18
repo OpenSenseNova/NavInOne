@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:01.150 --> 00:00:03.532
+One instruction. Four goals.
+
+2
+00:00:03.532 --> 00:00:06.338
+First, in the living room, the table.
+
+3
+00:00:09.161 --> 00:00:11.746
+Then, in the kitchen, the microwave
+
+4
+00:00:12.020 --> 00:00:13.282
+and the sink.
+
+5
+00:00:20.234 --> 00:00:23.359
+Finally, back to the living room, for the TV.
+
+6
+00:00:24.767 --> 00:00:27.450
+This is sequential multi-object navigation.
+
+7
+00:00:27.450 --> 00:00:29.114
+Meet NavInOne.
+
+8
+00:00:30.133 --> 00:00:31.223
+What makes it hard?
+
+9
+00:00:31.223 --> 00:00:33.282
+The instruction comes only once.
+
+10
+00:00:33.282 --> 00:00:35.733
+There is no success feedback along the way.
+
+11
+00:00:35.733 --> 00:00:38.535
+The robot must remember the rooms it has passed
+
+12
+00:00:38.535 --> 00:00:42.422
+and decide for itself whether each target is really found.
+
+13
+00:00:42.900 --> 00:00:45.252
+Our answer is joint capability learning.
+
+14
+00:00:45.252 --> 00:00:48.295
+Instead of stitching separate modules together
+
+15
+00:00:48.295 --> 00:00:52.161
+one multimodal model learns every key skill at once.
+
+16
+00:00:52.667 --> 00:00:53.989
+Breaking down goals.
+
+17
+00:00:53.989 --> 00:00:55.325
+Predicting actions.
+
+18
+00:00:55.325 --> 00:00:56.783
+Recognizing rooms.
+
+19
+00:00:56.783 --> 00:00:59.430
+Telling whether two views show the same place.
+
+20
+00:00:59.430 --> 00:01:00.545
+And before stopping
+
+21
+00:01:00.545 --> 00:01:03.497
+checking that the target is really in sight.
+
+22
+00:01:04.000 --> 00:01:04.764
+At run time
+
+23
+00:01:04.764 --> 00:01:09.796
+a lightweight harness writes the model's judgments into a spatial memory graph.
+
+24
+00:01:09.796 --> 00:01:12.357
+The memory persists across every goal
+
+25
+00:01:12.357 --> 00:01:15.553
+and each stop is visually checked first.
+
+26
+00:01:16.967 --> 00:01:19.895
+To train it, we built NavInOne-Spatial.
+
+27
+00:01:19.895 --> 00:01:22.901
+212 hand-annotated indoor scenes
+
+28
+00:01:22.901 --> 00:01:26.911
+19,977 depth-first exploration trajectories
+
+29
+00:01:26.911 --> 00:01:30.235
+and five question-answer tasks.
+
+30
+00:01:31.283 --> 00:01:33.304
+One instruction, four agents.
+
+31
+00:01:33.304 --> 00:01:35.878
+FantasyVLN finds one goal.
+
+32
+00:01:35.878 --> 00:01:38.194
+The two frontier-model agents find none.
+
+33
+00:01:38.194 --> 00:01:40.569
+NavInOne completes all three.
+
+34
+00:01:40.950 --> 00:01:44.283
+Back to that instruction: here is NavInOne's full run.
+
+35
+00:01:47.527 --> 00:01:50.652
+First, upstairs to the bedroom, for the book.
+
+36
+00:01:58.692 --> 00:02:01.559
+Then down to the dining room, for the dining table.
+
+37
+00:02:05.674 --> 00:02:08.278
+Finally, the kitchen, for the cup.
+
+38
+00:02:08.278 --> 00:02:10.165
+All three goals reached.
+
+39
+00:02:11.967 --> 00:02:17.322
+On LHPR-VLN, NavInOne reaches 11.40% full-episode success
+
+40
+00:02:17.322 --> 00:02:21.608
+6.14 points above the strongest baseline.
+
+41
+00:02:22.100 --> 00:02:27.240
+On all four MultiON 2.0 settings, it also beats MOPA
+
+42
+00:02:27.240 --> 00:02:31.619
+raising success by 7.81 to 12.57 points.
+
+43
+00:02:32.133 --> 00:02:33.909
+Does joint training really matter?
+
+44
+00:02:33.909 --> 00:02:35.882
+Same data, same harness.
+
+45
+00:02:35.882 --> 00:02:39.730
+Four separately trained models reach 4.39%.
+
+46
+00:02:39.730 --> 00:02:42.414
+Trained jointly, 11.40%.
+
+47
+00:02:42.414 --> 00:02:44.936
+That is 2.6 times higher.
+
+48
+00:02:45.833 --> 00:02:47.156
+Every skill counts.
+
+49
+00:02:47.156 --> 00:02:51.751
+Remove the stop check, and success falls to 7.89%.
+
+50
+00:02:51.751 --> 00:02:55.489
+Remove spatial understanding, 4.39%.
+
+51
+00:02:55.489 --> 00:02:58.489
+Remove goal decomposition, zero.
+
+52
+00:02:59.000 --> 00:03:00.862
+And it keeps getting better with scale.
+
+53
+00:03:00.862 --> 00:03:10.715
+Going from 2,000 to 19,977 training trajectories lifts success from 6.14% to 11.40%.
+
+54
+00:03:10.715 --> 00:03:13.139
+Larger models do better, too.
+
+55
+00:03:14.833 --> 00:03:16.266
+It is faster, too.
+
+56
+00:03:16.266 --> 00:03:21.415
+On a single H800 GPU, an episode takes 29.2 minutes on average
+
+57
+00:03:21.415 --> 00:03:26.656
+about 2.7 times faster than the two frontier-model agents.
+
+58
+00:03:28.167 --> 00:03:29.955
+Finally, the real world.
+
+59
+00:03:29.955 --> 00:03:33.837
+We deployed the same model directly on a Galbot G1 robot
+
+60
+00:03:33.837 --> 00:03:36.448
+with no real-world fine-tuning.
+
+61
+00:03:36.933 --> 00:03:40.384
+Of ten real tasks, three succeed on the first try
+
+62
+00:03:40.384 --> 00:03:43.489
+eight within two tries, and nine within five.
+
+63
+00:03:43.489 --> 00:03:46.082
+That includes routes across several rooms
+
+64
+00:03:46.082 --> 00:03:48.805
+and returns to rooms visited before.
+
+65
+00:03:49.650 --> 00:03:50.593
+NavInOne.
+
+66
+00:03:50.593 --> 00:03:53.526
+One model that learns every skill navigation needs
+
+67
+00:03:53.526 --> 00:03:55.654
+and completes a whole chain of goals.
+
+68
+00:03:55.654 --> 00:03:58.409
+Visit our project page to learn more.

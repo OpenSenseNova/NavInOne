@@ -1,10 +1,33 @@
-// The six links in Home are the single source for released resources.
+// The links in Home are the single source for released resources.
 for (const link of document.querySelectorAll('.resource-button')) {
   const source = link.dataset.resource ? document.getElementById(link.dataset.resource) : link;
   if (!source.getAttribute('href')?.trim()) continue;
   link.href = source.href;
   link.removeAttribute('role');
   link.removeAttribute('aria-disabled');
+}
+
+function setupProjectVideo() {
+  const link = document.querySelector('#resource-video');
+  const dialog = document.querySelector('#project-video');
+  if (!dialog.showModal) return; // Keep the direct MP4 link as a fallback.
+  const video = dialog.querySelector('video');
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.setAttribute('aria-controls', dialog.id);
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    if (!video.src) {
+      video.poster = video.dataset.poster;
+      video.src = link.href;
+    }
+    video.play().catch(() => {}); // The native controls remain available.
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => video.pause());
 }
 
 function setupInsights() {
@@ -231,6 +254,7 @@ function setupCitation() {
   });
 }
 
+setupProjectVideo();
 setupInsights();
 setupGallery();
 setupCitation();

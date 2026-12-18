@@ -66,11 +66,18 @@
           </svg>
           <span>arXiv</span>
         </a>
-        <a id="resource-code" class="resource-button" role="link" aria-disabled="true">
+        <a id="resource-video" class="resource-button" href="media/NavInOne_en.mp4"
+           aria-label="Watch the NavInOne project video">
+          <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/>
+          </svg>
+          <span>Video</span>
+        </a>
+        <a id="resource-code" class="resource-button" href="https://github.com/OpenSenseNova/NavInOne">
           <img class="resource-icon" src="media/icons/github.svg" alt="" width="22" height="22">
           <span>Code</span>
         </a>
-        <a id="resource-hugging-face-model" class="resource-button" role="link" aria-disabled="true"
+        <a id="resource-hugging-face-model" class="resource-button" href="https://huggingface.co/sensenova/NavInOne-8B"
            aria-label="Model on Hugging Face" title="Model on Hugging Face">
           <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
           <span>Model</span>
@@ -80,7 +87,7 @@
           <img class="resource-icon" src="media/icons/modelscope.png" alt="" width="22" height="22">
           <span>Model</span>
         </a>
-        <a id="resource-hugging-face-data" class="resource-button" role="link" aria-disabled="true"
+        <a id="resource-hugging-face-data" class="resource-button" href="https://huggingface.co/datasets/sensenova/NavInOne-Spatial"
            aria-label="Data on Hugging Face" title="Data on Hugging Face">
           <img class="resource-icon" src="media/icons/hugging-face.svg" alt="" width="22" height="22">
           <span>Data</span>
@@ -92,6 +99,21 @@
         </a>
         <span class="resource-note">Resources coming soon</span>
       </div>
+      <dialog id="project-video" aria-labelledby="project-video-title">
+        <div class="video-frame">
+          <form method="dialog">
+            <strong id="project-video-title">NavInOne · Project video</strong>
+            <button type="submit" aria-label="Close video" autofocus>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </form>
+          <video controls playsinline preload="none" data-poster="media/cover_en.png" aria-label="NavInOne project video">
+            <track kind="subtitles" src="media/NavInOne_en.vtt" srclang="en" label="English">
+          </video>
+        </div>
+      </dialog>
       <p id="project-intro" class="author-copy">
         We introduce <i>NavInOne</i>, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals.
         During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
