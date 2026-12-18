@@ -117,6 +117,7 @@ class ParallelRunner(EvaluationRunner):
 
     def run(self) -> list[dict]:
         """Run evaluation with thread-pool parallelism."""
+        self.summary: dict | None = None
         # Compute run_dir up front so the file logger can be attached
         # before any other work; the runner does not need ``episodes``
         # to know where to write.
@@ -444,6 +445,8 @@ class ParallelRunner(EvaluationRunner):
                                             worker_id, episode_id, attempt,
                                         )
                                         result = {
+                                            # Scoring needs the original goals even after the last retry.
+                                            "_episode": episode,
                                             "episode_id": episode_id,
                                             "instruction": (
                                                 task.get_instruction(episode)
@@ -581,6 +584,11 @@ class ParallelRunner(EvaluationRunner):
                         ),
                         "metrics": metric_results,
                     }
+                    summary["failed_episodes"] = len(records) - summary["effective_episodes"]
+                    if self.num_nodes <= 1:
+                        # Count only selected episodes, including work left queued if a worker stopped.
+                        summary["expected_episodes"] = len(episodes)
+                        summary["missing_episodes"] = len(episodes) - len(records)
                     summary["num_parallel"] = self.num_parallel
                     summary["wall_clock_seconds"] = wall_seconds
                     if backend and backend != "legacy":
@@ -594,6 +602,7 @@ class ParallelRunner(EvaluationRunner):
                         summary["missing_nodes"] = info.missing_nodes
                         summary["finalize_kind"] = info.kind
                     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
+                    self.summary = summary
                     logger.info("Results saved to: %s", run_dir)
 
                 if self.num_nodes <= 1:

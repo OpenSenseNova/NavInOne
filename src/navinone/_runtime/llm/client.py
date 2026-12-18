@@ -8,6 +8,7 @@ Usage tracking is cumulative — call get_usage() to snapshot, reset_usage() bet
 """
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from navinone._runtime.llm.schemas import LITELLM_PARAMS, VLLM_EXTRA_BODY_PARAMS
@@ -84,13 +85,8 @@ class LLMClient:
             call_kwargs["extra_body"] = self._extra_body
         if self.base_url:
             call_kwargs["api_base"] = self.base_url
-            # LiteLLM requires an api_key for the openai/ prefix even for local
-            # servers. Use OPENAI_API_KEY from env if set (e.g. for proxy auth);
-            # fall back to "dummy" for plain vLLM / unauthenticated servers.
-            import os
-            call_kwargs.setdefault(
-                "api_key", os.environ.get("OPENAI_API_KEY", "dummy")
-            )
+            # Pass a nonempty key so LiteLLM cannot fall back to provider credentials.
+            call_kwargs["api_key"] = os.environ.get("NAVINONE_API_KEY", "").strip() or "dummy"
         if response_format is not None:
             call_kwargs["response_format"] = response_format
 

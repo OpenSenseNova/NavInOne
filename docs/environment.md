@@ -52,7 +52,7 @@ Closed-loop evaluation requires Habitat-Sim and the NVIDIA EGL runtime. Pass `--
 
 vLLM downloads and caches the InternVL3-8B code on first use. For offline runs, populate the cache in advance. To reuse compiled kernels, run `bash scripts/run_eval.sh serve --reuse-compile-cache`.
 
-The server listens on localhost. For remote evaluation, use a tunnel or set `--llm-url` to a reachable OpenAI-compatible `/v1` endpoint.
+The server listens on localhost. For remote evaluation, use a tunnel or set `--llm-url` to a reachable OpenAI-compatible `/v1` endpoint. If the endpoint requires authentication, set `NAVINONE_API_KEY` for that run. The evaluator uses `dummy` by default and ignores `OPENAI_API_KEY` for this endpoint.
 
 ## Troubleshooting
 
@@ -60,5 +60,6 @@ The server listens on localhost. For remote evaluation, use a tunnel or set `--l
 | --- | --- |
 | Habitat-Sim build runs out of memory | Reduce parallel build jobs from 4 to 2 with `export NAVINONE_BUILD_JOBS=2`, then rerun setup. |
 | Episodes load, but the simulator fails at reset | Check the HM3D scenes in `data/scenes/hm3d/val/` and their navigation meshes. On headless systems, verify that the NVIDIA EGL libraries match the loaded driver. |
+| Evaluation exits with an incomplete result | Check `failed_episodes` (retries exhausted), `missing_episodes` (no result), and `metrics.aggregation_error` in `summary.json`. Any of these errors causes a nonzero exit. A completed episode where the agent misses a goal still counts as a valid result. |
 | Evaluator cannot connect to the server | Check `--llm-url` after the model loads. For the default server, `curl -fsS http://127.0.0.1:8000/v1/models` should list `navinone`. |
 | DeepSpeed fails to build FusedAdam | Verify that `nvcc` comes from CUDA 12.1 and that your C++ compiler supports this toolkit version. |

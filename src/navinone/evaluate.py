@@ -80,7 +80,8 @@ def main():
     parser.add_argument("benchmark", choices=BENCHMARKS)
     parser.add_argument("--setting", help="MultiON: 3ON_CYL, 3ON_NAT, 5ON_CYL or 5ON_NAT")
     parser.add_argument("--lhpr-adapter", type=Path, help="Repository-relative directory of the LHPR-VLN adapter")
-    parser.add_argument("--llm-url", default="http://127.0.0.1:8000/v1")
+    parser.add_argument("--llm-url", default="http://127.0.0.1:8000/v1",
+                        help="OpenAI-compatible endpoint. Set NAVINONE_API_KEY if it requires authentication.")
     parser.add_argument("--model-name", default="navinone")
     parser.add_argument("--workers", default=16, type=int)
     parser.add_argument("--sim-gpus", nargs="+", type=int, default=[0])
@@ -90,6 +91,8 @@ def main():
     parser.add_argument("--run-name")
     parser.add_argument("--check-data", action="store_true", help="Load all episode definitions without starting inference")
     args = parser.parse_args()
+    if not args.llm_url.strip():
+        parser.error("--llm-url cannot be empty")
     if args.workers < 1 or any(i < 0 for i in args.sim_gpus):
         parser.error("workers must be positive; GPU indices must be non-negative")
     if args.max_steps is not None and args.max_steps < 1:
@@ -119,6 +122,19 @@ def main():
     if (runner.output_dir / runner.task_name / runner.run_id).exists():
         parser.error("An evaluation with that name already exists; choose a fresh --run-name")
     runner.run()
+    summary = runner.summary
+    if summary is None:
+        raise SystemExit(f"{setting}: no evaluation summary was produced")
+    if not summary["expected_episodes"]:
+        raise SystemExit(f"{setting}: no episodes selected")
+    failed = summary["failed_episodes"]
+    missing = summary["missing_episodes"]
+    metrics = summary["metrics"]
+    if failed or missing or "aggregation_error" in metrics:
+        message = f"{setting}: incomplete evaluation ({failed} failed, {missing} missing)"
+        if "aggregation_error" in metrics:
+            message += f", aggregation failed: {metrics['aggregation_error']}"
+        raise SystemExit(f"{message}. See {runner.run_dir / 'summary.json'}")
 
 
 if __name__ == "__main__":

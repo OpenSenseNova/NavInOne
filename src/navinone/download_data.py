@@ -31,23 +31,58 @@ def download(url, path, auth=None):
                 bar.update(out.write(chunk))
 
 
-def installed(target, pattern):
-    if not target.exists() and not target.is_symlink():
-        return False
-    if not any(target.glob(pattern)):
-        raise SystemExit(f"Expected {target / pattern}. Check the existing directory before retrying.")
-    return True
+def require_file(path):
+    if not path.is_file() or path.stat().st_size == 0:
+        raise SystemExit(f"Missing or empty file: {path}")
 
 
-def prepare_hm3d(splits):
+def read_config(path):
+    require_file(path)
+    try:
+        config = json.loads(path.read_bytes())
+    except ValueError as error:
+        raise SystemExit(f"Invalid JSON in {path}: {error}") from error
+    if not isinstance(config, dict) or not config:
+        raise SystemExit(f"Expected a non-empty JSON object in {path}")
+    return config
+
+
+def check_files(target, pattern, *, companion=None):
+    files = set(target.glob(pattern))
+    if companion:
+        # Detect either half of a pair missing, even when other scenes are complete.
+        paired_pattern = str(Path(pattern).with_suffix(companion))
+        files.update(path.with_suffix(Path(pattern).suffix) for path in target.glob(paired_pattern))
+    if not files:
+        raise SystemExit(f"Expected files matching {target / pattern}")
+    for path in sorted(files):
+        if path.name.endswith(".object_config.json"):
+            asset = read_config(path).get("render_asset")
+            if not isinstance(asset, str) or not asset.strip():
+                raise SystemExit(f"Missing render_asset in {path}")
+            require_file(path.parent / asset)
+        else:
+            require_file(path)
+        if companion:
+            require_file(path.with_suffix(companion))
+
+
+def check_hm3d(scenes, config, need_navmesh):
+    read_config(config)
+    check_files(scenes, "*/*.basis.glb", companion=".navmesh" if need_navmesh else None)
+    # Only a subset of HM3D scenes have semantic annotations.
+    check_files(scenes, "*/*.semantic.glb", companion=".txt")
+
+
+def prepare_hm3d(splits, *, need_navmesh=True):
     root = DATA / "scenes/hm3d"
     root.mkdir(parents=True, exist_ok=True)
+    config = root / CONFIG
     auth = None
     for split in splits:
         target = root / split
-        if installed(target, "*/*.basis.glb"):
-            if not (root / CONFIG).is_file():
-                raise SystemExit(f"Missing HM3D configuration: {root / CONFIG}")
+        if target.exists() or target.is_symlink():
+            check_hm3d(target, config, need_navmesh)
             continue
         if auth is None:
             auth = (input("Matterport API token ID: ").strip(), getpass("Token secret: "))
@@ -60,12 +95,14 @@ def prepare_hm3d(splits):
                     tar.extractall(scenes, filter="data")
                 archive.unlink()
             # The annotated config resolves paths relative to the parent of both splits.
-            if not (root / CONFIG).exists():
-                (scenes / CONFIG).rename(root / CONFIG)
+            have_config = config.exists() or config.is_symlink()
+            check_hm3d(scenes, config if have_config else scenes / CONFIG, need_navmesh)
+            if not have_config:
+                (scenes / CONFIG).rename(config)
             scenes.rename(target)
 
 
-def install_zip(archive, target, pattern):
+def install_zip(archive, target, pattern, *, companion=None):
     # Find the directory relative to which the expected pattern matches.
     # Some archives wrap content/ in an extra train/ or val/ directory.
     print(f"Extracting {archive.name} to {target.relative_to(ROOT)}")
@@ -76,23 +113,27 @@ def install_zip(archive, target, pattern):
         roots = {p.parents[depth] for p in Path(tmp).rglob(pattern) if "__MACOSX" not in p.parts}
         if len(roots) != 1:
             raise SystemExit(f"Expected one directory containing {pattern} in {archive}.")
-        roots.pop().rename(target)
+        source = roots.pop()
+        check_files(source, pattern, companion=companion)
+        source.rename(target)
 
 
 def prepare_mp3d():
     target = DATA / "scenes/mp3d"
     pattern = "*/*.navmesh"
-    if installed(target, pattern):
+    if target.exists() or target.is_symlink():
+        check_files(target, pattern, companion=".glb")
         return
     archives = list((ROOT / "outputs/mp3d").rglob("*.zip"))
     if len(archives) != 1:
         raise SystemExit("Expected one MP3D Habitat ZIP under outputs/mp3d/. See README.md.")
     target.parent.mkdir(parents=True, exist_ok=True)
-    install_zip(archives[0], target, pattern)
+    install_zip(archives[0], target, pattern, companion=".glb")
 
 
 def multion_package(name, target, pattern):
-    if installed(target, pattern):
+    if target.exists() or target.is_symlink():
+        check_files(target, pattern)
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as tmp:
@@ -127,7 +168,7 @@ def main():
         prepare_hm3d(splits)
         prepare_multion("train")
     else:
-        prepare_hm3d(["val"])
+        prepare_hm3d(["val"], need_navmesh=args.mode == "eval")
         if args.mode == "eval":
             prepare_multion("val")
     print(f"Prepared upstream data for {args.mode} in {DATA}")
