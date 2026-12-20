@@ -4,7 +4,7 @@
   <img src="assets/teaser.jpg" width="100%" alt="NavInOne combines navigation skills in one multimodal model and achieves 2.6 times the success rate of its modular variant on LHPR-VLN.">
 </p>
 
-NavInOne jointly trains a single multimodal model to decompose instructions into ordered subgoals, recognize regions, and predict actions. A spatial memory graph records how visited regions connect and guides exploration across subgoals. Before stopping, the model checks recent observations for the target object.
+We introduce NavInOne, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals. During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
 
 ## Environment Setup
 
