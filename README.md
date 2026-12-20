@@ -157,7 +157,6 @@ Both benchmarks use the same NavInOne-8B checkpoint. All scores are percentages 
   author  = {Zuo, Jing and Xiao, Hongcan and Yin, Wanqi and
              Wen, Beichen and Qian, Oscar and Pan, Liang and
              Yang, Lei and Cai, Zhongang and Qi, Yonggang},
-  journal = {arXiv},
   year    = {2026}
 }
 ```
