@@ -1,17 +1,18 @@
 # NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.37792"><img alt="arXiv:2612.37792" src="https://img.shields.io/badge/arXiv-2612.37792-b31b1b?style=flat-square&logo=arxiv&logoColor=white" height="20" /></a>
+  <a href="https://opensensenova.github.io/NavInOne/"><img alt="Project page" src="https://img.shields.io/badge/Project-Page-176967?style=flat-square" height="20" /></a>
+  <a href="https://huggingface.co/sensenova/NavInOne-8B"><img alt="Hugging Face model" src="https://img.shields.io/badge/Hugging_Face-Model-ffc107?style=flat-square&logo=huggingface&logoColor=black" height="20" /></a>
+  <a href="https://modelscope.cn/models/SenseNova/NavInOne-8B"><img alt="ModelScope model" src="https://img.shields.io/badge/ModelScope-Model-476dff?style=flat-square&logo=modelscope&logoColor=white" height="20" /></a>
+  <a href="https://huggingface.co/datasets/sensenova/NavInOne-Spatial"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/Hugging_Face-Dataset-ffc107?style=flat-square&logo=huggingface&logoColor=black" height="20" /></a>
+</p>
+
+<p align="center">
   <img src="assets/teaser.jpg" width="100%" alt="NavInOne combines navigation skills in one multimodal model and achieves 2.6 times the success rate of its modular variant on LHPR-VLN.">
 </p>
 
 We introduce NavInOne, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals. During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
-
-<p align="center">
-  <a href="https://arxiv.org/abs/2612.37792">arXiv</a> ·
-  <a href="https://opensensenova.github.io/NavInOne/">Project page</a> ·
-  <a href="https://huggingface.co/sensenova/NavInOne-8B">Model on Hugging Face</a> ·
-  <a href="https://huggingface.co/datasets/sensenova/NavInOne-Spatial">Dataset on Hugging Face</a>
-</p>
 
 ## Environment Setup
 
