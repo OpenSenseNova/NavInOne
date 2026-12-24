@@ -6,6 +6,13 @@
 
 We introduce NavInOne, which jointly learns navigation actions and their supporting judgments in a single multimodal model and uses spatial memory and visual stop verification to guide execution across successive goals. During navigation, a runtime harness records the model's spatial judgments in a persistent topology, making prior experience available to action prediction even as goals change.
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.37792">arXiv</a> ·
+  <a href="https://opensensenova.github.io/NavInOne/">Project page</a> ·
+  <a href="https://huggingface.co/sensenova/NavInOne-8B">Model on Hugging Face</a> ·
+  <a href="https://huggingface.co/datasets/sensenova/NavInOne-Spatial">Dataset on Hugging Face</a>
+</p>
+
 ## Environment Setup
 
 Training and evaluation use separate Python environments. Both require Linux x86-64, an NVIDIA GPU, Git, and `uv`.
@@ -157,6 +164,7 @@ Both benchmarks use the same NavInOne-8B checkpoint. All scores are percentages 
   author  = {Zuo, Jing and Xiao, Hongcan and Yin, Wanqi and
              Wen, Beichen and Qian, Oscar and Pan, Liang and
              Yang, Lei and Cai, Zhongang and Qi, Yonggang},
+  journal = {arXiv preprint arXiv:2612.37792},
   year    = {2026}
 }
 ```
