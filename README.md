@@ -6,6 +6,7 @@
   <a href="https://huggingface.co/sensenova/NavInOne-8B"><img alt="Hugging Face model" src="https://img.shields.io/badge/Hugging_Face-Model-ffc107?style=flat-square&logo=huggingface&logoColor=black" height="20" /></a>
   <a href="https://modelscope.cn/models/SenseNova/NavInOne-8B"><img alt="ModelScope model" src="https://img.shields.io/badge/ModelScope-Model-476dff?style=flat-square&logo=modelscope&logoColor=white" height="20" /></a>
   <a href="https://huggingface.co/datasets/sensenova/NavInOne-Spatial"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/Hugging_Face-Dataset-ffc107?style=flat-square&logo=huggingface&logoColor=black" height="20" /></a>
+  <a href="https://modelscope.cn/datasets/SenseNova/NavInOne-Spatial"><img alt="ModelScope dataset" src="https://img.shields.io/badge/ModelScope-Dataset-476dff?style=flat-square&logo=modelscope&logoColor=white" height="20" /></a>
 </p>
 
 <p align="center">
